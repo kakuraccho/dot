@@ -3,43 +3,49 @@ import { defineModule } from "../../lib/types.ts";
 /**
  * システムの土台。V-7 の必須パッケージはここで宣言する。
  *
- * V-7 を意味のある検証に保つため、必須リストを lib/types.ts の定数から
- * 参照するのではなく**明示的に並べる**。こうしておけば、うっかり宣言を
- * 消したときに build が落ちる。
+ * 必須リストは config.ts の requiredPacman / requiredAur と対になっている。
+ * lib/types.ts の定数を参照せず**明示的に並べる**のは、うっかり宣言を消したときに
+ * build を落とすため。
  */
 export default defineModule({
   name: "system/base",
-  description: "ブート、ファイルシステム、スナップショット、dot 自身の動作に必要なもの",
+  description: "ベースシステムと、decman / dot 自身の動作に必要なもの",
 
   pacman: [
-    // ベース
     "base",
     "base-devel",
     "linux",
     "linux-firmware",
     "sudo",
-
     // Intel Core Ultra 5 125H（Meteor Lake）
     "intel-ucode",
-
-    // btrfs + スナップショット + ブートローダー
+    // ルートは btrfs（@ と @home）
     "btrfs-progs",
-    "limine",
-    "snapper",
-    "snap-pac",
-
+    // スワップは zram（設定は下の files）
+    "zram-generator",
     // decman と dot の動作に必要
     "python",
     "bun",
     "git",
     // aur プラグインの読み込み条件（mkarchroot）。無いと decman.aur が None になる
     "devtools",
+    // 最低限の道具
+    "openssh",
+    "vim",
   ],
 
   aur: [
-    // decman 自身。本体と pacman / aur / systemd / flatpak の 4 プラグインがこの 1 つで入る
-    // （aur は decman-pacman 配布物が提供する 2 つ目のエントリポイント。上の
-    //  devtools はこの aur プラグインの読み込み条件 mkarchroot のため）
+    // decman 本体（pacman / aur / systemd / flatpak の 4 プラグイン込み）
     "decman",
+    // AUR の検索と、decman のビルドが通らないときの手動ビルド用
+    "paru-bin",
   ],
+
+  files: {
+    "/etc/systemd/zram-generator.conf": {
+      content: ["[zram0]", "zram-size = ram / 2", "compression-algorithm = zstd", ""].join("\n"),
+    },
+    // TTY のキー配列。日本語キーボード
+    "/etc/vconsole.conf": { content: "KEYMAP=jp106\n" },
+  },
 });

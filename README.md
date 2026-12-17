@@ -26,15 +26,14 @@ config.ts + modules/**/*.ts
 
 ## 前提
 
-- Arch Linux（btrfs + snapper + limine）
+- Arch Linux（btrfs + limine）。snapper は任意（2026-12-17 にロールバックは使わないと決めた。入っていなければ apply はスナップショットを飛ばして警告するだけ）
 - 単一マシン・単一ユーザー
 - decman **1.2.x**（AUR の `decman`。本体と **pacman / aur / systemd / flatpak** の 4 プラグインがこの 1 つで入る。
   `aur` プラグインは `mkarchroot` の存在を条件に読み込まれるため **`devtools` が必須**）
 - Python 3.13 以上、Bun
 
 対象外: OS のインストール、パーティション、btrfs サブボリューム、snapper と limine の初期設定。
-これらは別の手順書で扱う。**特に「snapper のスナップショットから起動できる状態」は
-この README のロールバック手順の前提になっている。**
+これらは別の手順書で扱う。
 
 ---
 
@@ -55,7 +54,7 @@ config.ts + modules/**/*.ts
 **この順番で行う。** 順番を飛ばすと、初回の apply で「宣言していない既存パッケージ」が
 すべて削除候補になる。
 
-1. **Arch を入れる**（btrfs + snapper + limine）。別の手順書。
+1. **Arch を入れる**（btrfs + limine）。別の手順書。
 2. **bun と git を手で入れる。**
    ```sh
    sudo pacman -S bun git
@@ -100,9 +99,15 @@ config.ts + modules/**/*.ts
 `modules/**/*.ts` の `pacman` / `aur` を編集してから `apply`。
 
 ### 設定ファイルを変える
-`files/` 側のファイルを編集してから `apply`。
-**配置先（`~/.config/...` や `/etc/...`）を直接編集しない。** decman はコピー方式なので
-次の apply で上書きされる。
+置き方が 2 通りあり、モジュールごとに決めている。
+
+| 置き方 | 使う場所 | 編集のしかた |
+|---|---|---|
+| **リンク**（`symlinks` + `repoFile()`） | よく編集する `~/.config` 配下（hypr、waybar、nvim、zsh など） | `files/` 側でも `~/.config/...` 側でも同じファイル。**編集すれば即反映**、apply 不要 |
+| **コピー**（`files` / `dirs`） | root が読む `/etc` 配下 | `files/` 側を編集してから `apply`。配置先を直接編集しても次の apply で上書きされる |
+
+リンクにしているのは、`dot apply` が毎回 `pacman -Syu` を伴うため。設定を少し変えるたびに
+システム全体を更新したくない。
 
 ---
 
@@ -112,7 +117,7 @@ config.ts + modules/**/*.ts
    一時的に試すだけなら `ignore` に入れるか、入れたあと `plan` で確認して判断する。
 2. **`files/` にパスワード・トークン・秘密鍵を置かない。** このリポジトリは
    シークレット管理の仕組みを持たない。
-3. **`~/.config/...` を直接編集しない。** `files/` 側を編集する。
+3. **コピーで置いている `/etc/...` を直接編集しない。** `files/` 側を編集する（リンクで置いている `~/.config` 配下は直接編集してよい）。
 4. **`dot apply` は `pacman -Syu` を伴う。** 設定ファイルだけ直したいときでも
    システム全体が更新される。更新したくないタイミングでは apply しない。
 5. **パッケージグループを使わない。** グループで入れると構成パッケージが全部
@@ -137,12 +142,8 @@ config.ts + modules/**/*.ts
 
 ## 壊れたときのロールバック
 
-1. 再起動してブートメニューから snapper のスナップショットを選ぶ
-2. `sudo snapper rollback`
-3. 再起動
-
-**これは limine がスナップショットをブートエントリとして出せる状態になっていることが前提。**
-（`limine-snapper-sync` 相当の設定。別の手順書の担当範囲）
+snapper によるロールバックは使っていない（2026-12-17 決定）。apply で壊れたら、
+ライブ USB から chroot して `pacman` で古い版に戻す（`/var/cache/pacman/pkg` か Arch Linux Archive）。
 
 apply が途中で失敗したときは `.state/applied.json` が更新されない。一方 decman 側の
 store（`/var/lib/decman/store.json`）は部分的に更新されるので、次の `plan` が
@@ -154,6 +155,7 @@ store（`/var/lib/decman/store.json`）は部分的に更新されるので、�
 
 ```ts
 import { defineModule } from "../../lib/types.ts";
+import { repoFile } from "../../lib/paths.ts";
 
 export default defineModule({
   name: "dev/docker",
@@ -181,6 +183,9 @@ export default defineModule({
   // リンクを置く場所 → リンク先（システム上の絶対パス）
   symlinks: {
     "/etc/resolv.conf": "/run/systemd/resolve/resolv.conf",
+    // リポジトリの files/ を指すときは repoFile()（lib/paths.ts）。build のたびに
+    // リポジトリの実際の場所から絶対パスを作る
+    "~/.config/hypr": repoFile("config/hypr"),
   },
 });
 ```

@@ -1,0 +1,13 @@
+# keybinds
+keybind = ctrl+alt+up=new_split:up
+keybind = ctrl+alt+down=new_split:down
+keybind = ctrl+alt+left=new_split:left
+keybind = ctrl+alt+right=new_split:right
+
+# ssh
+shell-integration-features = ssh-terminfo,ssh-env
+
+# background
+background-opacity = 0.80
+background-blur-radius = 45
+cursor-style-blink = true

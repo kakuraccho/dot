@@ -1,0 +1,12 @@
+# limine を更新したら、EFI に置いているブートローダー本体を新しいものに差し替える。
+# limine パッケージは /usr/share/limine/BOOTX64.EFI を更新するだけで、ESP へはコピーしない。
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = limine
+
+[Action]
+Description = limine の BOOTX64.EFI を ESP にコピーする
+When = PostTransaction
+Exec = /usr/bin/cp /usr/share/limine/BOOTX64.EFI /boot/EFI/limine/BOOTX64.EFI
