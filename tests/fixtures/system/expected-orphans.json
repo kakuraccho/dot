@@ -1,0 +1,53 @@
+{
+  "_source": "decman 1.2.2 PacmanInterface.get_native_orphans() / AurPacmanInterface.get_foreign_orphans(), measured in an archlinux:latest container on 2026-12-09. See docs/system-queries.md section 3 for how this was obtained and what the scenario is.",
+  "_inputs": {
+    "pacman-qi.txt": "full `LC_ALL=C pacman -Qi` of the same system (188 packages)",
+    "pacman-qi-subset.txt": "32-package subset of the same system; yields the identical orphan sets",
+    "pacman-qqm.txt": "`LC_ALL=C pacman -Qqm` of the same system; needed to classify native/foreign"
+  },
+  "native": [
+    "bash-completion",
+    "jq",
+    "oniguruma",
+    "sl"
+  ],
+  "foreign": [
+    "dotfpkg",
+    "dotleaf",
+    "dotmid",
+    "dotopt"
+  ],
+  "_cli_comparison": {
+    "pacman -Qqdt": [
+      "dotfpkg",
+      "dotleaf",
+      "jq",
+      "sl"
+    ],
+    "pacman -Qqdtt": [
+      "bash-completion",
+      "dotfpkg",
+      "dotleaf",
+      "dotopt",
+      "jq",
+      "sl"
+    ],
+    "_note": "decman's union (native+foreign) = 8 packages. `-Qqdtt` finds 6 of them: it misses `oniguruma` and `dotmid`, which are only reachable through the recursive step. `-Qqdt` additionally misses `bash-completion` and `dotopt`, which are required only as optdepends. Neither CLI form splits native from foreign."
+  },
+  "_why_each": {
+    "bash-completion": "native, reason=depend, Required By: None, Optional For: bash -> orphan for decman; in -Qqdtt but not in -Qqdt",
+    "jq": "native, reason=depend, Required By: None -> orphan; in both -Qqdt and -Qqdtt",
+    "oniguruma": "native, reason=depend, Required By: jq -> orphan only via the recursive step; in NEITHER -Qqdt nor -Qqdtt",
+    "sl": "locally built package whose NAME exists in the sync DB, so decman classifies it as NATIVE even though it was installed with `pacman -U`; reason=depend, Required By: None",
+    "dotfpkg": "foreign, reason=depend, Required By: None -> orphan. Depends on the native package `tree`; that is why `tree` is NOT a native orphan (its only requirer is outside the native candidate set)",
+    "dotleaf": "foreign, reason=depend, Required By: None -> orphan",
+    "dotmid": "foreign, reason=depend, Required By: dotleaf -> orphan only via the recursive step",
+    "dotopt": "foreign, reason=depend, Required By: None, Optional For: dotbase -> orphan; in -Qqdtt but not -Qqdt"
+  },
+  "_not_orphans_on_purpose": {
+    "tree": "native, reason=depend, Required By: dotfpkg (a FOREIGN orphan). Proves the native/foreign filter must be applied BEFORE the fixpoint loop, not after it",
+    "dotwide": "foreign, reason=depend, Required By: dotwide-consumer-01..08 (all explicit) -> pruned. Its Required By line is long enough to be wrapped by pacman",
+    "dotdep1": "foreign, reason=depend, Required By: dotbase (explicit) -> pruned",
+    "dotdep2": "foreign, reason=depend, Required By: dotdep1 -> pruned because dotdep1 is pruned"
+  }
+}

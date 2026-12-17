@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "host": { "user": "tester", "home": "/home/tester" },
+  "pacman": [],
+  "aur": [],
+  "ignore": { "pacman": [], "aur": [] },
+  "units": [],
+  "userUnits": {},
+  "files": {},
+  "dirs": {},
+  "symlinks": {},
+  "origins": {
+    "pacman": {},
+    "aur": {},
+    "ignorePacman": {},
+    "ignoreAur": {},
+    "units": {},
+    "userUnits": {},
+    "files": {},
+    "dirs": {},
+    "symlinks": {}
+  },
+  "decman": {
+    "executionOrder": ["pacman", "aur", "files", "systemd"],
+    "aurBuildDir": "/var/tmp/decman/build"
+  }
+}

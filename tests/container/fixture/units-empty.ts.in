@@ -1,0 +1,14 @@
+/**
+ * `units.ts.in` の「宣言を全部外した版」。
+ * 宣言から外したユニットが無効化されること（applied state 基準の disable）を
+ * 確認するために、`run-integration.sh` が 2 回目の apply の前に差し替える。
+ */
+import { defineModule } from "../lib/types.ts";
+
+export default defineModule({
+  name: "container/dot-test",
+  description: "統合テスト用。ユニットの宣言を外した状態",
+
+  units: [],
+  userUnits: [],
+});

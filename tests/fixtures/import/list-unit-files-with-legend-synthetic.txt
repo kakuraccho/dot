@@ -1,0 +1,9 @@
+UNIT FILE                   STATE     PRESET
+dbus-broker.service         enabled   enabled
+systemd-networkd.service    enabled   disabled
+avahi-daemon.service        disabled  disabled
+emergency.service           static    -
+tmp.mount                   generated -
+dev-sda1.swap               enabled-runtime enabled
+
+6 unit files listed.

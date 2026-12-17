@@ -1,0 +1,741 @@
+Name            : base
+Version         : 3-3
+Description     : Minimal package set to define a basic Arch Linux installation
+Architecture    : any
+URL             : https://www.archlinux.org
+Licenses        : GPL
+Groups          : None
+Provides        : None
+Depends On      : filesystem  gcc-libs  glibc  bash  coreutils  file  findutils  gawk  grep  procps-ng  sed  tar  gettext  pciutils  psmisc  shadow  util-linux  bzip2  gzip  xz  licenses  pacman  archlinux-keyring  systemd  systemd-sysvcompat  iputils  iproute2
+Optional Deps   : linux: bare metal support
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 0.00 B
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Fri Feb  6 07:32:26 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : bash
+Version         : 5.3.20-1
+Description     : The GNU Bourne Again shell
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/bash/bash.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : sh
+Depends On      : readline  libreadline.so=8-64  glibc  ncurses
+Optional Deps   : bash-completion: for tab completion [installed]
+Required By     : audit  base  bash-completion  bzip2  ca-certificates-utils  db5.3  device-mapper  e2fsprogs  gawk  gdbm  gettext  glib2  gnupg  gzip  icu  iptables  keyutils  krb5  libassuan  libgpg-error  libksba  libmakepkg-dropins  libpcap  libxml2  npth  pacman  systemd  xz
+Optional For    : ncurses  pcre2  tzdata
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 9.59 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Sep 15 19:47:19 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : bash-completion
+Version         : 2.19.0-1
+Description     : Programmable completion for the bash shell
+Architecture    : any
+URL             : https://github.com/scop/bash-completion
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : bash
+Optional Deps   : None
+Required By     : None
+Optional For    : bash
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1025.60 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Mon Dec  7 08:04:01 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : dotbase
+Version         : 1.0-1
+Description     : dot verify: explicit foreign root
+Architecture    : x86_64
+URL             : https://example.invalid/dotbase
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotdep1
+Optional Deps   : dotopt: only an optional dependency [installed]
+                  dotmissing: not installed at all
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotdep1
+Version         : 1.0-1
+Description     : dot verify: hard dep of dotbase
+Architecture    : x86_64
+URL             : https://example.invalid/dotdep1
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotdep2
+Optional Deps   : None
+Required By     : dotbase
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotdep2
+Version         : 1.0-1
+Description     : dot verify: hard dep of dotdep1
+Architecture    : x86_64
+URL             : https://example.invalid/dotdep2
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotdep1
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotfpkg
+Version         : 1.0-1
+Description     : dot verify: foreign orphan depending on native tree
+Architecture    : x86_64
+URL             : https://example.invalid/dotfpkg
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : tree
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotleaf
+Version         : 1.0-1
+Description     : dot verify: unrequired foreign dep (level 1)
+Architecture    : x86_64
+URL             : https://example.invalid/dotleaf
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotmid
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotmid
+Version         : 1.0-1
+Description     : dot verify: required only by an orphan (level 2)
+Architecture    : x86_64
+URL             : https://example.invalid/dotmid
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotleaf
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotopt
+Version         : 1.0-1
+Description     : dot verify: optdepend-only foreign package
+Architecture    : x86_64
+URL             : https://example.invalid/dotopt
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : None
+Optional For    : dotbase
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide
+Version         : 1.0-1
+Description     : dot verify: has many dependants to force line wrapping
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotwide-consumer-01  dotwide-consumer-02  dotwide-consumer-03  dotwide-consumer-04  dotwide-consumer-05  dotwide-consumer-06  dotwide-consumer-07  dotwide-consumer-08
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-01
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-01
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-02
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-02
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-03
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-03
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-04
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-04
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-05
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-05
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-06
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-06
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-07
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-07
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-08
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-08
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : git
+Version         : 2.56.1-1
+Description     : the fast distributed version control system
+Architecture    : x86_64
+URL             : https://git-scm.com/
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : curl  expat  perl  perl-error  perl-mailtools  openssl  pcre2  grep  shadow  zlib-ng
+Optional Deps   : git-zsh-completion: upstream zsh completion
+                  tk: gitk and git gui
+                  openssh: ssh transport and crypto
+                  man: show help with `git command --help`
+                  perl-libwww: git svn
+                  perl-term-readkey: git svn and interactive.singlekey setting
+                  perl-io-socket-ssl: git send-email TLS support
+                  perl-authen-sasl: git send-email TLS support
+                  perl-cgi: gitweb (web interface) support
+                  python: git svn & git p4 [installed]
+                  subversion: git svn
+                  org.freedesktop.secrets: keyring credential helper
+                  libsecret: libsecret credential helper [installed]
+                  less: the default pager for git [installed]
+Required By     : None
+Optional For    : gettext
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 33.54 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Tue Nov 10 19:13:57 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Explicitly installed
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : glibc
+Version         : 2.44+r95+ga19add984c22-1
+Description     : GNU C Library
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libc
+Licenses        : GPL-2.0-or-later  LGPL-2.1-or-later
+Groups          : None
+Provides        : None
+Depends On      : linux-api-headers>=4.10  tzdata  filesystem
+Optional Deps   : gd: for memusagestat
+                  perl: for mtrace [installed]
+Required By     : acl  attr  audit  base  bash  binutils  brotli  bzip2  coreutils  cryptsetup  dbus  dbus-broker  device-mapper  expat  file  findutils  gawk  gcc-libs  gdbm  gettext  glib2  gmp  gnupg  gnutls  gpgme  grep  gzip  icu  iproute2  iptables  jansson  jq  json-c  kbd  keyutils  kmod  krb5  leancrypto  less  libarchive  libasan  libassuan  libatomic  libbpf  libcap  libcap-ng  libelf  libevent  libffi  libgcc  libgcrypt  libgfortran  libgomp  libgpg-error  libhwasan  libksba  libldap  liblsan  libmnl  libnetfilter_conntrack  libnfnetlink  libnftnl  libnghttp2  libnghttp3  libngtcp2  libnl  libnsl  libobjc  libp11-kit  libpcap  libquadmath  libsasl  libseccomp  libsecret  libssh2  libstdc++  libtasn1  libtirpc  libtsan  libubsan  libunistring  libusb  libverto  libxcrypt  libxml2  lmdb  lz4  mpdecimal  mpfr  ncurses  nettle  nftables  npth  openssl  openssl-3  p11-kit  pacman  pam  pciutils  pcre2  perl  pinentry  popt  procps-ng  readline  sed  shadow  sqlite  systemd  systemd-libs  tar  tpm2-tss  tree  util-linux  util-linux-libs  xz  zlib  zlib-ng  zstd
+Optional For    : tzdata
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 50.67 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Tue Dec  8 18:06:23 2026
+Install Date    : Wed Dec  9 10:40:46 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : jq
+Version         : 1.8.2-1
+Description     : Command-line JSON processor
+Architecture    : x86_64
+URL             : https://jqlang.github.io/jq/
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : glibc  oniguruma
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 480.87 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Sat Jun 20 17:10:39 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : less
+Version         : 1:710-1
+Description     : A terminal based program for viewing text files
+Architecture    : x86_64
+URL             : https://www.greenwoodsoftware.com/less/
+Licenses        : GPL-3.0-or-later OR LicenseRef-Less
+Groups          : None
+Provides        : None
+Depends On      : glibc  ncurses  pcre2
+Optional Deps   : None
+Required By     : None
+Optional For    : git  gzip
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 337.67 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Thu Sep 17 19:42:04 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : ncurses
+Version         : 6.6-2
+Description     : System V Release 4.0 curses emulation library
+Architecture    : x86_64
+URL             : https://invisible-island.net/ncurses/ncurses.html
+Licenses        : MIT-open-group
+Groups          : None
+Provides        : libncurses++w.so=6-64  libformw.so=6-64  libmenuw.so=6-64  libpanelw.so=6-64  libncursesw.so=6-64
+Depends On      : glibc  libgcc  libstdc++
+Optional Deps   : bash: for ncursesw6-config [installed]
+Required By     : bash  gettext  less  pinentry  procps-ng  psmisc  readline  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : alacritty-terminfo  rio-terminfo  wezterm-terminfo
+Installed Size  : 4.09 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Mar 22 10:00:45 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : oniguruma
+Version         : 6.9.10-3
+Description     : A regular expressions library
+Architecture    : x86_64
+URL             : https://github.com/kkos/oniguruma
+Licenses        : BSD-2-Clause
+Groups          : None
+Provides        : libonig.so=5-64
+Depends On      : None
+Optional Deps   : None
+Required By     : jq
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 894.12 KiB
+Packager        : Massimiliano Torromeo <mtorromeo@archlinux.org>
+Build Date      : Sat Oct 10 16:58:17 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pacman
+Version         : 7.1.0.r9.g54d9411-4
+Description     : A library-based package manager with dependency support
+Architecture    : x86_64
+URL             : https://www.archlinux.org/pacman/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : libalpm.so=16-64
+Depends On      : bash  coreutils  curl  libcurl.so=4-64  gawk  gettext  glibc  gnupg  gpgme  libgpgme.so=45-64  grep  libarchive  libarchive.so=13-64  openssl  libcrypto.so=4-64  pacman-mirrorlist  systemd  libmakepkg-dropins
+Optional Deps   : base-devel: required to use makepkg
+                  perl-locale-gettext: translation support in makepkg-template
+Required By     : archlinux-keyring  base  pyalpm
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 5.04 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 13:09:41 2026
+Install Date    : Wed Dec  9 10:40:46 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pyalpm
+Version         : 0.12.1-1
+Description     : Python bindings for libalpm
+Architecture    : x86_64
+URL             : https://gitlab.archlinux.org/archlinux/pyalpm
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : python  pacman
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 240.67 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Mon Nov 23 18:27:08 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python
+Version         : 3.14.10-1
+Description     : The Python programming language
+Architecture    : x86_64
+URL             : https://www.python.org/
+Licenses        : PSF-2.0
+Groups          : None
+Provides        : python3  python-externally-managed
+Depends On      : bzip2  expat  gdbm  libffi  libnsl  libxcrypt  openssl-3  zlib  tzdata  mpdecimal  zstd
+Optional Deps   : python-setuptools: for building Python packages using tooling that is usually bundled with Python [installed]
+                  python-pip: for installing Python packages using tooling that is usually bundled with Python
+                  python-pipx: for installing Python software not packaged on Arch Linux
+                  sqlite: for a default database integration [installed]
+                  xz: for lzma [installed]
+                  tk: for tkinter
+Required By     : pyalpm  python-autocommand  python-build  python-certifi  python-charset-normalizer  python-idna  python-installer  python-jaraco.collections  python-jaraco.context  python-jaraco.functools  python-jaraco.text  python-more-itertools  python-packaging  python-platformdirs  python-pyproject-hooks  python-requests  python-setuptools  python-urllib3  python-wheel
+Optional For    : git  iproute2  libevent  libxml2  nftables  util-linux-libs
+Conflicts With  : None
+Replaces        : python3  python-externally-managed
+Installed Size  : 74.02 MiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Wed Nov  4 18:21:50 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : readline
+Version         : 8.3.6-1
+Description     : GNU readline library
+Architecture    : x86_64
+URL             : https://tiswww.case.edu/php/chet/readline/rltop.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : libhistory.so=8-64  libreadline.so=8-64
+Depends On      : glibc  libncursesw.so=6-64  ncurses
+Optional Deps   : None
+Required By     : bash  gdbm  gnupg  libxml2  nftables  pcre2  sqlite  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1536.64 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Sep 15 19:49:07 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : sl
+Version         : 99.0-1
+Description     : dot verify: locally built package shadowing a repo name
+Architecture    : x86_64
+URL             : https://example.invalid/sl
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : systemd
+Version         : 262.2-1
+Description     : system and service manager
+Architecture    : x86_64
+URL             : https://www.github.com/systemd/systemd
+Licenses        : LGPL-2.1-or-later  CC0-1.0  GPL-2.0-or-later  MIT-0
+Groups          : None
+Provides        : nss-myhostname  systemd-tools=262.2  udev=262.2
+Depends On      : systemd-libs=262.2  acl  bash  cryptsetup  dbus  dbus-units  glibc  kbd  kmod  hwdata  libgcrypt  libxcrypt  libidn2  lz4  pam  libelf  libgcc  libseccomp  util-linux  xz  pcre2  audit  openssl
+Optional Deps   : apparmor: additional security features
+                  curl: systemd-journal-upload, machinectl pull-tar and pull-raw [installed]
+                  gnutls: systemd-journal-gatewayd and systemd-journal-remote [installed]
+                  iptables: firewall features [installed]
+                  libarchive: convert DDIs to tarballs [installed]
+                  libbpf: support BPF programs [installed]
+                  libfido2: unlocking LUKS2 volumes with FIDO2 token
+                  libmicrohttpd: systemd-journal-gatewayd and systemd-journal-remote
+                  libp11-kit: support PKCS#11 [installed]
+                  libpwquality: check password quality
+                  polkit: allow administration as unprivileged user
+                  qemu-base: systemd-vmspawn
+                  qrencode: show QR codes
+                  quota-tools: kernel-level quota management
+                  systemd-sysvcompat: symlink package to provide sysvinit binaries [installed]
+                  systemd-ukify: combine kernel and initrd into a signed Unified Kernel Image
+                  tpm2-tss: unlocking LUKS2 volumes with TPM2 [installed]
+Required By     : base  pacman  systemd-sysvcompat
+Optional For    : None
+Conflicts With  : nss-myhostname  systemd-tools  udev
+Replaces        : nss-myhostname  systemd-tools  udev
+Installed Size  : 40.65 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Thu Nov  5 13:36:31 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : tree
+Version         : 2.3.2-1
+Description     : A directory listing program displaying a depth indented list of files
+Architecture    : x86_64
+URL             : https://gitlab.com/OldManProgrammer/unix-tree
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : dotfpkg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 94.00 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sun Mar 29 14:23:02 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+

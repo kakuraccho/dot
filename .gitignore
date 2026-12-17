@@ -1,0 +1,13 @@
+# マシンごとのローカル状態。移行先では空から始まる（NF-8）。
+/.state/
+
+# 生成物
+/state.json
+
+node_modules/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/

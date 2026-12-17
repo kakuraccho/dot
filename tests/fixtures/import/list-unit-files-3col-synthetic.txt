@@ -1,0 +1,9 @@
+getty@.service                             enabled         enabled
+systemd-timesyncd.service                  enabled         enabled
+NetworkManager.service                     enabled         disabled
+sshd.service                               enabled         disabled
+bluetooth.service                          enabled         enabled
+docker.socket                              enabled         disabled
+fstrim.timer                               enabled         disabled
+remote-fs.target                           enabled         enabled
+systemd-resolved.service                   enabled         enabled

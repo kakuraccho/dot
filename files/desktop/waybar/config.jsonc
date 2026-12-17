@@ -1,0 +1,68 @@
+// ~/.config/waybar/config.jsonc
+//
+// waybar は ~/.config/hypr と違って dirs ではなく files で 1 枚ずつ宣言して
+// いる（modules/desktop/hyprland.ts）。ファイル単位で mode を変えたいときや、
+// ディレクトリの中の一部だけを管理したいときはこちらの書き方になる。
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 8,
+
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["clock"],
+  "modules-right": ["pulseaudio", "backlight", "battery", "network", "tray"],
+
+  "hyprland/workspaces": {
+    "format": "{id}",
+    "on-click": "activate"
+  },
+
+  "hyprland/window": {
+    "max-length": 60,
+    "separate-outputs": true
+  },
+
+  "clock": {
+    "format": "{:%Y-%m-%d %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>"
+  },
+
+  // wireplumber / pipewire-pulse 経由の音量。クリックで pavucontrol ではなく
+  // wpctl を叩く（追加パッケージを増やさないため）。
+  "pulseaudio": {
+    "format": "VOL {volume}%",
+    "format-muted": "VOL muted",
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  // 内蔵パネルのバックライト。brightnessctl で操作する。
+  "backlight": {
+    "format": "BRI {percent}%",
+    "on-scroll-up": "brightnessctl set +5%",
+    "on-scroll-down": "brightnessctl set 5%-"
+  },
+
+  "battery": {
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "format": "BAT {capacity}%",
+    "format-charging": "CHG {capacity}%",
+    "tooltip-format": "{timeTo}"
+  },
+
+  // NetworkManager 管理下の接続。system/network を参照。
+  "network": {
+    "format-wifi": "{essid} ({signalStrength}%)",
+    "format-ethernet": "eth",
+    "format-disconnected": "offline",
+    "tooltip-format": "{ifname}: {ipaddr}"
+  },
+
+  "tray": {
+    "spacing": 8
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "host": { "user": "tester", "home": "/home/tester" },
+  "pacman": [],
+  "aur": [],
+  "ignore": { "pacman": [], "aur": [] },
+  "units": [],
+  "userUnits": {},
+  "files": {
+    "/etc/broken.conf": {
+      "src": "/repo/files/etc/broken.conf",
+      "content": "this must not be allowed\n"
+    }
+  },
+  "dirs": {},
+  "symlinks": {},
+  "origins": {
+    "pacman": {},
+    "aur": {},
+    "ignorePacman": {},
+    "ignoreAur": {},
+    "units": {},
+    "userUnits": {},
+    "files": { "/etc/broken.conf": ["broken"] },
+    "dirs": {},
+    "symlinks": {}
+  },
+  "decman": {
+    "executionOrder": ["pacman", "aur", "files", "systemd"],
+    "aurBuildDir": "/var/tmp/decman/build"
+  }
+}

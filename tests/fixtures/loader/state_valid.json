@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "host": { "user": "tester", "home": "/home/tester" },
+  "pacman": ["base", "git", "vim"],
+  "aur": ["decman"],
+  "ignore": { "pacman": ["rustup"], "aur": ["paru"] },
+  "units": ["NetworkManager.service", "sshd.socket"],
+  "userUnits": { "tester": ["syncthing.service"] },
+  "files": {
+    "/etc/vimrc": {
+      "src": "/repo/files/etc/vimrc"
+    },
+    "/etc/secret.conf": {
+      "src": "/repo/files/etc/secret.conf",
+      "mode": "0600",
+      "owner": "root",
+      "group": "wheel"
+    },
+    "/home/tester/.config/hypr/hyprland.conf": {
+      "content": "monitor=,preferred,auto,1\n",
+      "owner": "tester"
+    },
+    "/usr/local/bin/helper": {
+      "src": "/repo/files/bin/helper",
+      "mode": "0755",
+      "bin": true
+    }
+  },
+  "dirs": {
+    "/home/tester/.config/waybar": {
+      "src": "/repo/files/desktop/waybar",
+      "mode": "0640",
+      "owner": "tester",
+      "group": "tester",
+      "bin": false
+    },
+    "/etc/pacman.d/hooks": {
+      "src": "/repo/files/etc/pacman-hooks"
+    }
+  },
+  "symlinks": {
+    "/etc/resolv.conf": { "target": "/run/systemd/resolve/resolv.conf" },
+    "/home/tester/.vimrc": {
+      "target": "/etc/vimrc",
+      "owner": "tester",
+      "group": "tester"
+    }
+  },
+  "origins": {
+    "pacman": {
+      "base": ["system/base"],
+      "git": ["dev/git"],
+      "vim": ["dev/editor"]
+    },
+    "aur": { "decman": ["system/base"] },
+    "ignorePacman": { "rustup": ["dev/rust"] },
+    "ignoreAur": { "paru": ["dev/rust"] },
+    "units": {
+      "NetworkManager.service": ["system/network"],
+      "sshd.socket": ["system/network"]
+    },
+    "userUnits": { "syncthing.service": ["desktop/sync"] },
+    "files": {
+      "/etc/vimrc": ["dev/editor"],
+      "/etc/secret.conf": ["system/base"],
+      "/home/tester/.config/hypr/hyprland.conf": ["desktop/hyprland"],
+      "/usr/local/bin/helper": ["system/base"]
+    },
+    "dirs": {
+      "/home/tester/.config/waybar": ["desktop/hyprland"],
+      "/etc/pacman.d/hooks": ["system/base"]
+    },
+    "symlinks": {
+      "/etc/resolv.conf": ["system/network"],
+      "/home/tester/.vimrc": ["dev/editor"]
+    }
+  },
+  "decman": {
+    "executionOrder": ["pacman", "aur", "files", "systemd"],
+    "aurBuildDir": "/var/tmp/decman/build"
+  }
+}

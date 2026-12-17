@@ -1,0 +1,29 @@
+/**
+ * 統合テスト用のホスト設定。`tests/container/run-integration.sh` が
+ * コンテナ内のリポジトリのコピー（/dot-sys）へ `config.ts` として置く。
+ *
+ * **拡張子が `.ts.in` なのは意図的。** import パスは「リポジトリルートに
+ * 置かれた状態」を前提にしているので、リポジトリ内のこの場所のままでは
+ * 解決できない。`.ts` にするとホスト側の `tsc --noEmit`（tsconfig の include に
+ * tests/ が入っている）が型エラーを出す。
+ *
+ * 目的: decman の systemd ステップ（enable / disable / daemon-reload）を
+ * コンテナで通すこと。リポジトリ本体のモジュールが宣言している units は
+ * コンテナに入っていないパッケージのものなので、そのままでは
+ * `systemctl enable` が失敗して apply が落ちる（decman は check=True で呼ぶ）。
+ */
+import { defineHost } from "./lib/types.ts";
+
+import units from "./modules/units.ts";
+
+export default defineHost({
+  user: "kakuraccho",
+  home: "/home/kakuraccho",
+
+  // コンテナにはパッケージを入れないので V-7 の必須リストは空にする。
+  // パッケージの検証は /dot 側（リポジトリ本体の config）で行っている。
+  requiredPacman: [],
+  requiredAur: [],
+
+  modules: [units],
+});

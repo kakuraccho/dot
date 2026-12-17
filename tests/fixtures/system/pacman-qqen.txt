@@ -1,0 +1,10 @@
+base
+git
+less
+pyalpm
+python
+python-build
+python-installer
+python-requests
+python-setuptools
+python-wheel

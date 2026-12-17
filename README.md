@@ -1,0 +1,218 @@
+# dot
+
+TypeScript で書いた宣言を [decman](https://github.com/kiviktnm/decman) に渡す薄いレイヤー。
+Arch Linux のパッケージ・systemd ユニット・dotfiles をファイルベースで宣言的に管理する。
+
+```
+config.ts + modules/**/*.ts
+        │  bun（ユーザー権限）
+        ▼
+   state.json          ← 生成物。データのみ
+        │
+        ▼
+   source.py → dot_loader.py   ← 固定のローダー（stdlib のみ）
+        │  sudo decman（root）
+        ▼
+   システムに反映
+```
+
+**Python のコードは生成しない。** TS → JSON（データ）→ Python が読み込むだけ。
+**TS のコードは root で実行しない。** root で動くのは decman と `source.py` / `dot_loader.py` だけ。
+
+設計の背景と要件は [`plan.md`](plan.md)、decman 側の仕様調査は
+[`docs/decman-notes.md`](docs/decman-notes.md) にある。
+
+---
+
+## 前提
+
+- Arch Linux（btrfs + snapper + limine）
+- 単一マシン・単一ユーザー
+- decman **1.2.x**（AUR の `decman`。本体と **pacman / aur / systemd / flatpak** の 4 プラグインがこの 1 つで入る。
+  `aur` プラグインは `mkarchroot` の存在を条件に読み込まれるため **`devtools` が必須**）
+- Python 3.13 以上、Bun
+
+対象外: OS のインストール、パーティション、btrfs サブボリューム、snapper と limine の初期設定。
+これらは別の手順書で扱う。**特に「snapper のスナップショットから起動できる状態」は
+この README のロールバック手順の前提になっている。**
+
+---
+
+## コマンド
+
+| コマンド | 動作 |
+|---|---|
+| `./bin/dot check` | `tsc --noEmit` と build + validate。システムは変更しない |
+| `./bin/dot build` | `state.json` を生成する |
+| `./bin/dot plan` | build してから差分を表示する。システムは変更しない |
+| `./bin/dot apply` | plan を表示 → `y/N` で確認 → snapper の pre → decman → post → 成功したら記録 |
+| `./bin/dot import` | 現在のシステムから `modules/imported.ts` を生成する。初回移行用 |
+
+---
+
+## 初回セットアップ
+
+**この順番で行う。** 順番を飛ばすと、初回の apply で「宣言していない既存パッケージ」が
+すべて削除候補になる。
+
+1. **Arch を入れる**（btrfs + snapper + limine）。別の手順書。
+2. **bun と git を手で入れる。**
+   ```sh
+   sudo pacman -S bun git
+   ```
+   素の Arch には bun が無いので、ここだけは宣言より先に手で打つ必要がある。
+3. **リポジトリを置く。**
+   ```sh
+   git clone <url> ~/dotfiles && cd ~/dotfiles && bun install
+   ```
+   置き場所はどこでもよい（リポジトリの場所を焼き込んでいない）。
+4. **現状を吸い出す。**
+   ```sh
+   ./bin/dot import
+   ```
+   `modules/imported.ts` ができる。
+5. **モジュールへ振り分ける。** `imported.ts` の中身を `modules/system/`,
+   `modules/desktop/`, `modules/dev/` などへ手で分類する。
+   import が出力した **orphan のコメント**を見て、掃除するか `ignore` に入れるか決める。
+6. **差分を確認する。**
+   ```sh
+   ./bin/dot plan
+   ```
+   **削除候補が 0 件になるまで apply しない。**
+7. **反映する。**
+   ```sh
+   ./bin/dot apply
+   ```
+   初回は decman が「このファイルを root で実行してよいか」を 2 回聞いてくる。
+   **`Remember this choice?` には `y` と答える。** 次回以降は聞かれなくなる。
+
+---
+
+## 日常の運用
+
+```sh
+# モジュールを編集してから
+./bin/dot plan      # 何が起きるか確認
+./bin/dot apply     # 反映
+```
+
+### パッケージを足す / 消す
+`modules/**/*.ts` の `pacman` / `aur` を編集してから `apply`。
+
+### 設定ファイルを変える
+`files/` 側のファイルを編集してから `apply`。
+**配置先（`~/.config/...` や `/etc/...`）を直接編集しない。** decman はコピー方式なので
+次の apply で上書きされる。
+
+---
+
+## 禁止事項・注意
+
+1. **`pacman -S` で直接入れない。** 次の apply で削除候補になる。
+   一時的に試すだけなら `ignore` に入れるか、入れたあと `plan` で確認して判断する。
+2. **`files/` にパスワード・トークン・秘密鍵を置かない。** このリポジトリは
+   シークレット管理の仕組みを持たない。
+3. **`~/.config/...` を直接編集しない。** `files/` 側を編集する。
+4. **`dot apply` は `pacman -Syu` を伴う。** 設定ファイルだけ直したいときでも
+   システム全体が更新される。更新したくないタイミングでは apply しない。
+5. **パッケージグループを使わない。** グループで入れると構成パッケージが全部
+   explicit になり、次の apply で全部削除候補になる。グループではなくメタパッケージを宣言する。
+6. **`~/.ssh` のように「ディレクトリ自身の mode」が重要な場所は dot で管理しない。**
+   decman はディレクトリの mode を設定できない（作成時の umask 依存）。
+7. **配置先に手で置いたファイルは decman が消さない。** decman が作ったファイルだけを
+   追跡している。配置先を宣言どおりに揃えたいときは手で消す。
+8. **AUR のビルドに失敗したパッケージ**は paru などで自分でビルドし、`ignore.aur` に入れる。
+9. **`symlinks` の値はシステム上の絶対パス（リンク先）。** `files` / `dirs` の値が
+   `files/` 配下の相対パスなのと意味が違う。
+10. **`pacman` と `aur` の振り分けは「パッケージ名が公式リポジトリにあるか」で決まる。**
+    どこから入れたかは関係ない。AUR 版を本家と同じ名前でビルドして入れると native と
+    判定されるので、`aur` ではなく **`pacman` に書かないと毎回削除候補になる**。
+    `foo-git` のような別名なら `provides=foo` でも AUR 扱い。
+11. **apply 1 回でスナップショットが複数できるのは正常。** dot の pre/post に加えて、
+    snap-pac が decman の pacman 呼び出しごとにペアを作る。
+12. **AUR のビルドは `/var/tmp/decman/build`** の chroot で行う（`/tmp` は tmpfs なので避けている）。
+    ルートパーティションの空きを食うので、容量が苦しくなったらここを掃除する。
+
+---
+
+## 壊れたときのロールバック
+
+1. 再起動してブートメニューから snapper のスナップショットを選ぶ
+2. `sudo snapper rollback`
+3. 再起動
+
+**これは limine がスナップショットをブートエントリとして出せる状態になっていることが前提。**
+（`limine-snapper-sync` 相当の設定。別の手順書の担当範囲）
+
+apply が途中で失敗したときは `.state/applied.json` が更新されない。一方 decman 側の
+store（`/var/lib/decman/store.json`）は部分的に更新されるので、次の `plan` が
+両者の食い違いを警告する。
+
+---
+
+## モジュールの書き方
+
+```ts
+import { defineModule } from "../../lib/types.ts";
+
+export default defineModule({
+  name: "dev/docker",
+  description: "コンテナ実行環境",
+
+  pacman: ["docker", "docker-buildx"],
+  aur: [],
+  units: ["docker.socket"],
+  userUnits: [],
+
+  // 配置先 → files/ からの相対パス
+  files: {
+    "/etc/docker/daemon.json": "etc/docker/daemon.json",
+    // オプション付き
+    "~/.config/foo/bar.conf": { src: "dev/foo/bar.conf", mode: "0600" },
+    // 中身を直接書く
+    "~/.config/foo/baz.conf": { content: "key = value\n" },
+  },
+
+  // 配置先 → files/ 配下のディレクトリ（中身をまるごとコピー）
+  dirs: {
+    "~/.config/hypr": "desktop/hypr",
+  },
+
+  // リンクを置く場所 → リンク先（システム上の絶対パス）
+  symlinks: {
+    "/etc/resolv.conf": "/run/systemd/resolve/resolv.conf",
+  },
+});
+```
+
+- 配置先では `~` が使える。合成時にホームディレクトリへ展開される。
+- `~` 配下のものには `owner` が自動で付く。それ以外は root 所有になる。
+- `mode` は `"0644"` のような 8 進文字列。
+- `dirs` の `mode` は**ツリー内の全ファイルに一律で適用される**。ファイルごとに
+  変えたいときは `files` で個別に宣言する。
+
+書いたモジュールは `config.ts` の `modules` に並べる。
+
+---
+
+## 開発
+
+```sh
+bun install
+bun test                                        # TypeScript 側
+python3 -m unittest discover -s tests -p 'test_*.py'   # ローダー側
+./bin/dot check                                 # 型チェック + 検証
+
+# Arch 以外のマシンでの統合テスト（Docker で systemd 入りの Arch コンテナを立てる）
+tests/container/run-integration.sh
+KEEP=1 tests/container/run-integration.sh       # 調査用にコンテナを残す
+```
+
+`tests/fixtures/system/` には実機の Arch（pacman 7.1.0）で採取した `pacman -Qi` や
+`systemctl list-unit-files` の生出力が入っている。パースの仕様と採取方法は
+[`docs/system-queries.md`](docs/system-queries.md) にある。**`pacman -Qi` は
+ロケールで翻訳され、`COLUMNS` が漏れると折り返される**ので、外部コマンドは必ず
+`lib/exec.ts` 経由で呼ぶこと。
+
+`lib/merge.ts` / `lib/validate.ts` / `lib/plan.ts` は純粋関数で、外部コマンドの出力は
+引数で注入する。副作用は `lib/config.ts` / `lib/exec.ts` / `lib/system.ts` / `lib/apply.ts` に閉じている。

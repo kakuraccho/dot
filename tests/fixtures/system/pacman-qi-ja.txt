@@ -1,0 +1,741 @@
+名前                   : base
+バージョン             : 3-3
+説明                   : Minimal package set to define a basic Arch Linux installation
+アーキテクチャ         : any
+URL                    : https://www.archlinux.org
+ライセンス             : GPL
+グループ               : なし
+提供                   : なし
+依存パッケージ         : filesystem  gcc-libs  glibc  bash  coreutils  file  findutils  gawk  grep  procps-ng  sed  tar  gettext  pciutils  psmisc  shadow  util-linux  bzip2  gzip  xz  licenses  pacman  archlinux-keyring  systemd  systemd-sysvcompat  iputils  iproute2
+提案パッケージ         : linux: bare metal support
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 0.00 B
+パッケージ作成者       : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+ビルド日時             : 2026年02月06日 07時32分26秒
+インストール日時       : 2026年12月06日 00時00分00秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : bash
+バージョン             : 5.3.20-1
+説明                   : The GNU Bourne Again shell
+アーキテクチャ         : x86_64
+URL                    : https://www.gnu.org/software/bash/bash.html
+ライセンス             : GPL-3.0-or-later
+グループ               : なし
+提供                   : sh
+依存パッケージ         : readline  libreadline.so=8-64  glibc  ncurses
+提案パッケージ         : bash-completion: for tab completion [インストール済み]
+必要パッケージ         : audit  base  bash-completion  bzip2  ca-certificates-utils  db5.3  device-mapper  e2fsprogs  gawk  gdbm  gettext  glib2  gnupg  gzip  icu  iptables  keyutils  krb5  libassuan  libgpg-error  libksba  libmakepkg-dropins  libpcap  libxml2  npth  pacman  systemd  xz
+任意パッケージ         : ncurses  pcre2  tzdata
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 9.59 MiB
+パッケージ作成者       : Tobias Powalowski <tpowa@archlinux.org>
+ビルド日時             : 2026年09月15日 19時47分19秒
+インストール日時       : 2026年12月06日 00時00分00秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : Yes
+検証方法               : 署名
+
+名前                   : bash-completion
+バージョン             : 2.19.0-1
+説明                   : Programmable completion for the bash shell
+アーキテクチャ         : any
+URL                    : https://github.com/scop/bash-completion
+ライセンス             : GPL-2.0-only
+グループ               : なし
+提供                   : なし
+依存パッケージ         : bash
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : bash
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 1025.60 KiB
+パッケージ作成者       : Felix Yan <felixonmars@archlinux.org>
+ビルド日時             : 2026年12月07日 08時04分01秒
+インストール日時       : 2026年12月09日 10時42分38秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : dotbase
+バージョン             : 1.0-1
+説明                   : dot verify: explicit foreign root
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotbase
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotdep1
+提案パッケージ         : dotopt: only an optional dependency [インストール済み]
+                         dotmissing: not installed at all
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotdep1
+バージョン             : 1.0-1
+説明                   : dot verify: hard dep of dotbase
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotdep1
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotdep2
+提案パッケージ         : なし
+必要パッケージ         : dotbase
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotdep2
+バージョン             : 1.0-1
+説明                   : dot verify: hard dep of dotdep1
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotdep2
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : dotdep1
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotfpkg
+バージョン             : 1.0-1
+説明                   : dot verify: foreign orphan depending on native tree
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotfpkg
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : tree
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotleaf
+バージョン             : 1.0-1
+説明                   : dot verify: unrequired foreign dep (level 1)
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotleaf
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotmid
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotmid
+バージョン             : 1.0-1
+説明                   : dot verify: required only by an orphan (level 2)
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotmid
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : dotleaf
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 7.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotopt
+バージョン             : 1.0-1
+説明                   : dot verify: optdepend-only foreign package
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotopt
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : dotbase
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 7.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide
+バージョン             : 1.0-1
+説明                   : dot verify: has many dependants to force line wrapping
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : dotwide-consumer-01  dotwide-consumer-02  dotwide-consumer-03  dotwide-consumer-04  dotwide-consumer-05  dotwide-consumer-06  dotwide-consumer-07  dotwide-consumer-08
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 8.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-01
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-01
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-02
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-02
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-03
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-03
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-04
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-04
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-05
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-05
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-06
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-06
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-07
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-07
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : dotwide-consumer-08
+バージョン             : 1.0-1
+説明                   : dot verify: depends on dotwide
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/dotwide-consumer-08
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : dotwide
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 20.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : git
+バージョン             : 2.56.1-1
+説明                   : the fast distributed version control system
+アーキテクチャ         : x86_64
+URL                    : https://git-scm.com/
+ライセンス             : GPL-2.0-only
+グループ               : なし
+提供                   : なし
+依存パッケージ         : curl  expat  perl  perl-error  perl-mailtools  openssl  pcre2  grep  shadow  zlib-ng
+提案パッケージ         : git-zsh-completion: upstream zsh completion
+                         tk: gitk and git gui
+                         openssh: ssh transport and crypto
+                         man: show help with `git command --help`
+                         perl-libwww: git svn
+                         perl-term-readkey: git svn and interactive.singlekey setting
+                         perl-io-socket-ssl: git send-email TLS support
+                         perl-authen-sasl: git send-email TLS support
+                         perl-cgi: gitweb (web interface) support
+                         python: git svn & git p4 [インストール済み]
+                         subversion: git svn
+                         org.freedesktop.secrets: keyring credential helper
+                         libsecret: libsecret credential helper [インストール済み]
+                         less: the default pager for git [インストール済み]
+必要パッケージ         : なし
+任意パッケージ         : gettext
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 33.54 MiB
+パッケージ作成者       : Christian Hesse <eworm@archlinux.org>
+ビルド日時             : 2026年11月10日 19時13分57秒
+インストール日時       : 2026年12月09日 10時43分57秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : Yes
+検証方法               : 署名
+
+名前                   : glibc
+バージョン             : 2.44+r95+ga19add984c22-1
+説明                   : GNU C Library
+アーキテクチャ         : x86_64
+URL                    : https://www.gnu.org/software/libc
+ライセンス             : GPL-2.0-or-later  LGPL-2.1-or-later
+グループ               : なし
+提供                   : なし
+依存パッケージ         : linux-api-headers>=4.10  tzdata  filesystem
+提案パッケージ         : gd: for memusagestat
+                         perl: for mtrace [インストール済み]
+必要パッケージ         : acl  attr  audit  base  bash  binutils  brotli  bzip2  coreutils  cryptsetup  dbus  dbus-broker  device-mapper  expat  file  findutils  gawk  gcc-libs  gdbm  gettext  glib2  gmp  gnupg  gnutls  gpgme  grep  gzip  icu  iproute2  iptables  jansson  jq  json-c  kbd  keyutils  kmod  krb5  leancrypto  less  libarchive  libasan  libassuan  libatomic  libbpf  libcap  libcap-ng  libelf  libevent  libffi  libgcc  libgcrypt  libgfortran  libgomp  libgpg-error  libhwasan  libksba  libldap  liblsan  libmnl  libnetfilter_conntrack  libnfnetlink  libnftnl  libnghttp2  libnghttp3  libngtcp2  libnl  libnsl  libobjc  libp11-kit  libpcap  libquadmath  libsasl  libseccomp  libsecret  libssh2  libstdc++  libtasn1  libtirpc  libtsan  libubsan  libunistring  libusb  libverto  libxcrypt  libxml2  lmdb  lz4  mpdecimal  mpfr  ncurses  nettle  nftables  npth  openssl  openssl-3  p11-kit  pacman  pam  pciutils  pcre2  perl  pinentry  popt  procps-ng  readline  sed  shadow  sqlite  systemd  systemd-libs  tar  tpm2-tss  tree  util-linux  util-linux-libs  xz  zlib  zlib-ng  zstd
+任意パッケージ         : tzdata
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 50.67 MiB
+パッケージ作成者       : Frederik Schwan <freswa@archlinux.org>
+ビルド日時             : 2026年12月08日 18時06分23秒
+インストール日時       : 2026年12月09日 10時40分46秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : jq
+バージョン             : 1.8.2-1
+説明                   : Command-line JSON processor
+アーキテクチャ         : x86_64
+URL                    : https://jqlang.github.io/jq/
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : glibc  oniguruma
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 480.87 KiB
+パッケージ作成者       : Felix Yan <felixonmars@archlinux.org>
+ビルド日時             : 2026年06月20日 17時10分39秒
+インストール日時       : 2026年12月09日 10時42分38秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : less
+バージョン             : 1:710-1
+説明                   : A terminal based program for viewing text files
+アーキテクチャ         : x86_64
+URL                    : https://www.greenwoodsoftware.com/less/
+ライセンス             : GPL-3.0-or-later OR LicenseRef-Less
+グループ               : なし
+提供                   : なし
+依存パッケージ         : glibc  ncurses  pcre2
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : git  gzip
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 337.67 KiB
+パッケージ作成者       : Tobias Powalowski <tpowa@archlinux.org>
+ビルド日時             : 2026年09月17日 19時42分04秒
+インストール日時       : 2026年12月09日 10時43分57秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : ncurses
+バージョン             : 6.6-2
+説明                   : System V Release 4.0 curses emulation library
+アーキテクチャ         : x86_64
+URL                    : https://invisible-island.net/ncurses/ncurses.html
+ライセンス             : MIT-open-group
+グループ               : なし
+提供                   : libncurses++w.so=6-64  libformw.so=6-64  libmenuw.so=6-64  libpanelw.so=6-64  libncursesw.so=6-64
+依存パッケージ         : glibc  libgcc  libstdc++
+提案パッケージ         : bash: for ncursesw6-config [インストール済み]
+必要パッケージ         : bash  gettext  less  pinentry  procps-ng  psmisc  readline  util-linux
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : alacritty-terminfo  rio-terminfo  wezterm-terminfo
+インストール容量       : 4.09 MiB
+パッケージ作成者       : David Runge <dvzrv@archlinux.org>
+ビルド日時             : 2026年03月22日 10時00分45秒
+インストール日時       : 2026年12月06日 00時00分00秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : oniguruma
+バージョン             : 6.9.10-3
+説明                   : A regular expressions library
+アーキテクチャ         : x86_64
+URL                    : https://github.com/kkos/oniguruma
+ライセンス             : BSD-2-Clause
+グループ               : なし
+提供                   : libonig.so=5-64
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : jq
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 894.12 KiB
+パッケージ作成者       : Massimiliano Torromeo <mtorromeo@archlinux.org>
+ビルド日時             : 2026年10月10日 16時58分17秒
+インストール日時       : 2026年12月09日 10時42分38秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : pacman
+バージョン             : 7.1.0.r9.g54d9411-4
+説明                   : A library-based package manager with dependency support
+アーキテクチャ         : x86_64
+URL                    : https://www.archlinux.org/pacman/
+ライセンス             : GPL-2.0-or-later
+グループ               : なし
+提供                   : libalpm.so=16-64
+依存パッケージ         : bash  coreutils  curl  libcurl.so=4-64  gawk  gettext  glibc  gnupg  gpgme  libgpgme.so=45-64  grep  libarchive  libarchive.so=13-64  openssl  libcrypto.so=4-64  pacman-mirrorlist  systemd  libmakepkg-dropins
+提案パッケージ         : base-devel: required to use makepkg
+                         perl-locale-gettext: translation support in makepkg-template
+必要パッケージ         : archlinux-keyring  base  pyalpm
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 5.04 MiB
+パッケージ作成者       : Pierre Schmitz <pierre@archlinux.org>
+ビルド日時             : 2026年10月24日 13時09分41秒
+インストール日時       : 2026年12月09日 10時40分46秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : pyalpm
+バージョン             : 0.12.1-1
+説明                   : Python bindings for libalpm
+アーキテクチャ         : x86_64
+URL                    : https://gitlab.archlinux.org/archlinux/pyalpm
+ライセンス             : GPL-3.0-or-later
+グループ               : なし
+提供                   : なし
+依存パッケージ         : python  pacman
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 240.67 KiB
+パッケージ作成者       : Jelle van der Waa <jelle@archlinux.org>
+ビルド日時             : 2026年11月23日 18時27分08秒
+インストール日時       : 2026年12月09日 10時43分56秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : python
+バージョン             : 3.14.10-1
+説明                   : The Python programming language
+アーキテクチャ         : x86_64
+URL                    : https://www.python.org/
+ライセンス             : PSF-2.0
+グループ               : なし
+提供                   : python3  python-externally-managed
+依存パッケージ         : bzip2  expat  gdbm  libffi  libnsl  libxcrypt  openssl-3  zlib  tzdata  mpdecimal  zstd
+提案パッケージ         : python-setuptools: for building Python packages using tooling that is usually bundled with Python [インストール済み]
+                         python-pip: for installing Python packages using tooling that is usually bundled with Python
+                         python-pipx: for installing Python software not packaged on Arch Linux
+                         sqlite: for a default database integration [インストール済み]
+                         xz: for lzma [インストール済み]
+                         tk: for tkinter
+必要パッケージ         : pyalpm  python-autocommand  python-build  python-certifi  python-charset-normalizer  python-idna  python-installer  python-jaraco.collections  python-jaraco.context  python-jaraco.functools  python-jaraco.text  python-more-itertools  python-packaging  python-platformdirs  python-pyproject-hooks  python-requests  python-setuptools  python-urllib3  python-wheel
+任意パッケージ         : git  iproute2  libevent  libxml2  nftables  util-linux-libs
+衝突パッケージ         : なし
+置換パッケージ         : python3  python-externally-managed
+インストール容量       : 74.02 MiB
+パッケージ作成者       : Jelle van der Waa <jelle@archlinux.org>
+ビルド日時             : 2026年11月04日 18時21分50秒
+インストール日時       : 2026年12月09日 10時43分56秒
+インストール方法       : 明示的にインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : readline
+バージョン             : 8.3.6-1
+説明                   : GNU readline library
+アーキテクチャ         : x86_64
+URL                    : https://tiswww.case.edu/php/chet/readline/rltop.html
+ライセンス             : GPL-3.0-or-later
+グループ               : なし
+提供                   : libhistory.so=8-64  libreadline.so=8-64
+依存パッケージ         : glibc  libncursesw.so=6-64  ncurses
+提案パッケージ         : なし
+必要パッケージ         : bash  gdbm  gnupg  libxml2  nftables  pcre2  sqlite  util-linux
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 1536.64 KiB
+パッケージ作成者       : Tobias Powalowski <tpowa@archlinux.org>
+ビルド日時             : 2026年09月15日 19時49分07秒
+インストール日時       : 2026年12月06日 00時00分00秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+
+名前                   : sl
+バージョン             : 99.0-1
+説明                   : dot verify: locally built package shadowing a repo name
+アーキテクチャ         : x86_64
+URL                    : https://example.invalid/sl
+ライセンス             : MIT
+グループ               : なし
+提供                   : なし
+依存パッケージ         : なし
+提案パッケージ         : なし
+必要パッケージ         : なし
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 3.00 B
+パッケージ作成者       : dot verify <verify@example.invalid>
+ビルド日時             : 2026年12月09日 10時43分13秒
+インストール日時       : 2026年12月09日 10時43分16秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : なし
+
+名前                   : systemd
+バージョン             : 262.2-1
+説明                   : system and service manager
+アーキテクチャ         : x86_64
+URL                    : https://www.github.com/systemd/systemd
+ライセンス             : LGPL-2.1-or-later  CC0-1.0  GPL-2.0-or-later  MIT-0
+グループ               : なし
+提供                   : nss-myhostname  systemd-tools=262.2  udev=262.2
+依存パッケージ         : systemd-libs=262.2  acl  bash  cryptsetup  dbus  dbus-units  glibc  kbd  kmod  hwdata  libgcrypt  libxcrypt  libidn2  lz4  pam  libelf  libgcc  libseccomp  util-linux  xz  pcre2  audit  openssl
+提案パッケージ         : apparmor: additional security features
+                         curl: systemd-journal-upload, machinectl pull-tar and pull-raw [インストール済み]
+                         gnutls: systemd-journal-gatewayd and systemd-journal-remote [インストール済み]
+                         iptables: firewall features [インストール済み]
+                         libarchive: convert DDIs to tarballs [インストール済み]
+                         libbpf: support BPF programs [インストール済み]
+                         libfido2: unlocking LUKS2 volumes with FIDO2 token
+                         libmicrohttpd: systemd-journal-gatewayd and systemd-journal-remote
+                         libp11-kit: support PKCS#11 [インストール済み]
+                         libpwquality: check password quality
+                         polkit: allow administration as unprivileged user
+                         qemu-base: systemd-vmspawn
+                         qrencode: show QR codes
+                         quota-tools: kernel-level quota management
+                         systemd-sysvcompat: symlink package to provide sysvinit binaries [インストール済み]
+                         systemd-ukify: combine kernel and initrd into a signed Unified Kernel Image
+                         tpm2-tss: unlocking LUKS2 volumes with TPM2 [インストール済み]
+必要パッケージ         : base  pacman  systemd-sysvcompat
+任意パッケージ         : なし
+衝突パッケージ         : nss-myhostname  systemd-tools  udev
+置換パッケージ         : nss-myhostname  systemd-tools  udev
+インストール容量       : 40.65 MiB
+パッケージ作成者       : Christian Hesse <eworm@archlinux.org>
+ビルド日時             : 2026年11月05日 13時36分31秒
+インストール日時       : 2026年12月06日 00時00分00秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : Yes
+検証方法               : 署名
+
+名前                   : tree
+バージョン             : 2.3.2-1
+説明                   : A directory listing program displaying a depth indented list of files
+アーキテクチャ         : x86_64
+URL                    : https://gitlab.com/OldManProgrammer/unix-tree
+ライセンス             : GPL-2.0-or-later
+グループ               : なし
+提供                   : なし
+依存パッケージ         : glibc
+提案パッケージ         : なし
+必要パッケージ         : dotfpkg
+任意パッケージ         : なし
+衝突パッケージ         : なし
+置換パッケージ         : なし
+インストール容量       : 94.00 KiB
+パッケージ作成者       : Jelle van der Waa <jelle@archlinux.org>
+ビルド日時             : 2026年03月29日 14時23分02秒
+インストール日時       : 2026年12月09日 10時42分38秒
+インストール方法       : 他のパッケージの依存関係としてインストール
+インストールスクリプト : No
+検証方法               : 署名
+

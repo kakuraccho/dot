@@ -1,0 +1,4 @@
+cronie.service    enabled
+cups.socket       enabled
+paccache.timer    enabled
+getty@.service    enabled

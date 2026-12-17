@@ -1,0 +1,19 @@
+/**
+ * 統合テスト用のモジュール（systemd ステップの検証）。
+ * `run-integration.sh` が /dot-sys/modules/units.ts として置く。
+ *
+ * ここで宣言するユニットは、スクリプトがコンテナ内に手で書き込む
+ * `/etc/systemd/system/dot-test.service` と
+ * `/etc/systemd/user/dot-test-user.service`。
+ * 実在して [Install] セクションを持つユニットでないと `systemctl enable` が
+ * 失敗するため、既存のディストリのユニットには依存しない。
+ */
+import { defineModule } from "../lib/types.ts";
+
+export default defineModule({
+  name: "container/dot-test",
+  description: "統合テスト用。コンテナに手で置いたユニットだけを宣言する",
+
+  units: ["dot-test.service"],
+  userUnits: ["dot-test-user.service"],
+});

@@ -1,0 +1,6 @@
+bash-completion
+dotfpkg
+dotleaf
+dotopt
+jq
+sl

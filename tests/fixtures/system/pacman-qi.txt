@@ -1,0 +1,4201 @@
+Name            : acl
+Version         : 2.4.0-1
+Description     : Access control list utilities, libraries and headers
+Architecture    : x86_64
+URL             : https://savannah.nongnu.org/projects/acl
+Licenses        : LGPL-2.1-or-later AND GPL-2.0-or-later
+Groups          : None
+Provides        : libacl.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : coreutils  gettext  libarchive  sed  shadow  systemd  tar
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 345.21 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Jun 29 13:16:29 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : archlinux-keyring
+Version         : 20261204-1
+Description     : Arch Linux PGP keyring
+Architecture    : any
+URL             : https://gitlab.archlinux.org/archlinux/archlinux-keyring/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : pacman
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1774.74 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Fri Dec  4 11:48:19 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : attr
+Version         : 2.6.0-1
+Description     : Extended attribute support library for ACL support
+Architecture    : x86_64
+URL             : https://savannah.nongnu.org/projects/attr
+Licenses        : LGPL-2.1-or-later AND GPL-2.0-or-later
+Groups          : None
+Provides        : libattr.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : coreutils  gettext
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 234.66 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Jun 29 13:12:57 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : audit
+Version         : 4.2.2-1
+Description     : Userspace components of the audit framework
+Architecture    : x86_64
+URL             : https://github.com/linux-audit/audit-userspace
+Licenses        : GPL-2.0-or-later  LGPL-2.0-or-later
+Groups          : None
+Provides        : libaudit.so=1-64  libauparse.so=0-64
+Depends On      : bash  glibc  krb5  libkrb5.so=3-64  libgssapi_krb5.so=2-64  libcap-ng  libcap-ng.so=0-64
+Optional Deps   : audispd-plugins: for audit event dispatcher plugins
+                  audispd-plugins-zos: for z/OS audit event dispatcher plugin
+Required By     : dbus  dbus-broker  pam  shadow  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1091.72 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Thu Dec  3 18:35:29 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : base
+Version         : 3-3
+Description     : Minimal package set to define a basic Arch Linux installation
+Architecture    : any
+URL             : https://www.archlinux.org
+Licenses        : GPL
+Groups          : None
+Provides        : None
+Depends On      : filesystem  gcc-libs  glibc  bash  coreutils  file  findutils  gawk  grep  procps-ng  sed  tar  gettext  pciutils  psmisc  shadow  util-linux  bzip2  gzip  xz  licenses  pacman  archlinux-keyring  systemd  systemd-sysvcompat  iputils  iproute2
+Optional Deps   : linux: bare metal support
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 0.00 B
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Fri Feb  6 07:32:26 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : bash
+Version         : 5.3.20-1
+Description     : The GNU Bourne Again shell
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/bash/bash.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : sh
+Depends On      : readline  libreadline.so=8-64  glibc  ncurses
+Optional Deps   : bash-completion: for tab completion [installed]
+Required By     : audit  base  bash-completion  bzip2  ca-certificates-utils  db5.3  device-mapper  e2fsprogs  gawk  gdbm  gettext  glib2  gnupg  gzip  icu  iptables  keyutils  krb5  libassuan  libgpg-error  libksba  libmakepkg-dropins  libpcap  libxml2  npth  pacman  systemd  xz
+Optional For    : ncurses  pcre2  tzdata
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 9.59 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Sep 15 19:47:19 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : bash-completion
+Version         : 2.19.0-1
+Description     : Programmable completion for the bash shell
+Architecture    : any
+URL             : https://github.com/scop/bash-completion
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : bash
+Optional Deps   : None
+Required By     : None
+Optional For    : bash
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1025.60 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Mon Dec  7 08:04:01 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : binutils
+Version         : 2.47-4
+Description     : A set of programs to assemble and manipulate binary and object files
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/binutils/
+Licenses        : GPL-2.0-or-later  GPL-3.0-or-later  LGPL-2.0-or-later  LGPL-3.0-or-later  GFDL-1.3  FSFAP
+Groups          : None
+Provides        : libctf.so=0-64  libgprofng.so=0-64  libsframe.so=3-64
+Depends On      : glibc  jansson  libelf  libgcc  libstdc++  zlib  zstd
+Optional Deps   : debuginfod: for debuginfod server/client functionality
+                  perl: for gprofng-display-html [installed]
+Required By     : libmakepkg-dropins
+Optional For    : None
+Conflicts With  : binutils-multilib
+Replaces        : binutils-multilib
+Installed Size  : 43.76 MiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Tue Aug 11 15:28:32 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : brotli
+Version         : 1.2.1-1
+Description     : Generic-purpose lossless compression algorithm
+Architecture    : x86_64
+URL             : https://github.com/google/brotli
+Licenses        : MIT
+Groups          : None
+Provides        : libbrotlicommon.so=1-64  libbrotlidec.so=1-64  libbrotlienc.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : curl  gnutls  openssl  openssl-3
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1081.10 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Thu Oct 22 08:48:54 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : bzip2
+Version         : 1.0.8-6
+Description     : A high-quality data compression program
+Architecture    : x86_64
+URL             : https://sourceware.org/bzip2/
+Licenses        : BSD
+Groups          : None
+Provides        : libbz2.so=1.0-64
+Depends On      : glibc  sh
+Optional Deps   : None
+Required By     : base  file  gnupg  libarchive  libelf  pcre2  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 145.00 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Mar 17 22:29:13 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : ca-certificates
+Version         : 20240618-1
+Description     : Common CA certificates - default providers
+Architecture    : any
+URL             : https://src.fedoraproject.org/rpms/ca-certificates
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : ca-certificates-mozilla
+Optional Deps   : None
+Required By     : curl  python-certifi  python-requests
+Optional For    : openssl
+Conflicts With  : ca-certificates-cacert<=20140824-4
+Replaces        : ca-certificates-cacert<=20140824-4
+Installed Size  : 0.00 B
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Tue Jun 18 18:36:40 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : ca-certificates-mozilla
+Version         : 3.135-1
+Description     : Mozilla's set of trusted CA certificates
+Architecture    : x86_64
+URL             : https://firefox-source-docs.mozilla.org/security/nss/index.html
+Licenses        : MPL-2.0
+Groups          : None
+Provides        : None
+Depends On      : ca-certificates-utils>=20181109-3
+Optional Deps   : None
+Required By     : ca-certificates
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1005.49 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Fri Dec  4 19:53:48 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : ca-certificates-utils
+Version         : 20240618-1
+Description     : Common CA certificates (utilities)
+Architecture    : any
+URL             : https://src.fedoraproject.org/rpms/ca-certificates
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : ca-certificates  ca-certificates-java
+Depends On      : bash  coreutils  findutils  p11-kit
+Optional Deps   : None
+Required By     : ca-certificates-mozilla  curl  python-certifi  python-requests
+Optional For    : openssl
+Conflicts With  : ca-certificates-java
+Replaces        : ca-certificates-java
+Installed Size  : 13.63 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Tue Jun 18 18:36:40 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : coreutils
+Version         : 9.12-3
+Description     : The basic file, shell and text manipulation utilities of the GNU operating system
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/coreutils/
+Licenses        : GPL-3.0-or-later  GFDL-1.3-or-later
+Groups          : None
+Provides        : None
+Depends On      : acl  attr  glibc  gmp  libcap  openssl
+Optional Deps   : None
+Required By     : base  ca-certificates-utils  gzip  libmakepkg-dropins  p11-kit  pacman  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 17.66 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 13:25:25 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : cryptsetup
+Version         : 2.8.9-1
+Description     : Userspace setup tool for transparent encryption of block devices using dm-crypt
+Architecture    : x86_64
+URL             : https://gitlab.com/cryptsetup/cryptsetup/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : libcryptsetup.so=12-64
+Depends On      : device-mapper  libdevmapper.so=1.02-64  glibc  openssl  libcrypto.so=4-64  popt  util-linux-libs  libblkid.so=1-64  libuuid.so=1-64  json-c  libjson-c.so=5-64
+Optional Deps   : None
+Required By     : systemd
+Optional For    : None
+Conflicts With  : mkinitcpio<38-1
+Replaces        : None
+Installed Size  : 3.76 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov 23 18:53:37 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : curl
+Version         : 8.23.0-2
+Description     : command line tool and library for transferring data with URLs
+Architecture    : x86_64
+URL             : https://curl.se/
+Licenses        : curl
+Groups          : None
+Provides        : libcurl.so=4-64
+Depends On      : ca-certificates  brotli  libbrotlidec.so=1-64  krb5  libgssapi_krb5.so=2-64  libidn2  libidn2.so=0-64  libnghttp2  libnghttp2.so=14-64  libnghttp3  libnghttp3.so=9-64  libngtcp2  libngtcp2.so=16-64  libpsl  libpsl.so=5-64  libssh2  libssh2.so=1-64  openssl  libcrypto.so=4-64  libssl.so=4-64  zlib  libz.so=1-64  zstd  libzstd.so=1-64
+Optional Deps   : None
+Required By     : gettext  git  libelf  pacman  tpm2-tss
+Optional For    : pciutils  systemd
+Conflicts With  : wcurl
+Replaces        : wcurl
+Installed Size  : 2.26 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 13:01:08 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : db5.3
+Version         : 5.3.28-7
+Description     : The Berkeley DB embedded database system v5.3
+Architecture    : x86_64
+URL             : https://www.oracle.com/technology/software/products/berkeley-db/index.html
+Licenses        : Sleepycat
+Groups          : None
+Provides        : None
+Depends On      : libgcc  libstdc++  sh
+Optional Deps   : None
+Required By     : perl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 6.48 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Sun Feb 15 19:43:02 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : dbus
+Version         : 1.16.4-1
+Description     : Freedesktop.org message bus system
+Architecture    : x86_64
+URL             : https://www.freedesktop.org/wiki/Software/dbus/
+Licenses        : AFL-2.1 OR GPL-2.0-or-later
+Groups          : None
+Provides        : libdbus  libdbus-1.so=3-64
+Depends On      : audit  expat  glibc  libcap-ng  systemd-libs  libaudit.so=1-64  libcap-ng.so=0-64  libexpat.so=1-64  libsystemd.so=0-64
+Optional Deps   : None
+Required By     : dbus-broker-units  libpcap  systemd
+Optional For    : None
+Conflicts With  : libdbus
+Replaces        : libdbus
+Installed Size  : 1034.55 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Thu Nov 12 19:16:14 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : dbus-broker
+Version         : 37-3
+Description     : Linux D-Bus Message Broker
+Architecture    : x86_64
+URL             : https://github.com/bus1/dbus-broker/wiki
+Licenses        : Apache-2.0
+Groups          : None
+Provides        : None
+Depends On      : audit  expat  glibc  libcap-ng  libgcc  systemd-libs  libaudit.so=1-64  libcap-ng.so=0-64  libexpat.so=1-64  libsystemd.so=0-64
+Optional Deps   : None
+Required By     : dbus-broker-units
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 357.64 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Sat Feb 14 14:59:16 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : dbus-broker-units
+Version         : 37-3
+Description     : Linux D-Bus Message Broker - Service units
+Architecture    : x86_64
+URL             : https://github.com/bus1/dbus-broker/wiki
+Licenses        : Apache-2.0
+Groups          : None
+Provides        : dbus-units
+Depends On      : dbus  dbus-broker
+Optional Deps   : None
+Required By     : dbus-units  systemd
+Optional For    : None
+Conflicts With  : dbus-daemon-units
+Replaces        : None
+Installed Size  : 0.00 B
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Sat Feb 14 14:59:16 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : dbus-units
+Version         : 37-3
+Description     : D-Bus service units (default provider)
+Architecture    : x86_64
+URL             : https://github.com/bus1/dbus-broker/wiki
+Licenses        : CC0-1.0
+Groups          : None
+Provides        : None
+Depends On      : dbus-broker-units
+Optional Deps   : None
+Required By     : systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 0.00 B
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Sat Feb 14 14:59:16 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : device-mapper
+Version         : 2.03.44-1
+Description     : Device mapper userspace library and tools
+Architecture    : x86_64
+URL             : http://sourceware.org/dm/
+Licenses        : GPL-2.0-only  LGPL-2.1-only
+Groups          : None
+Provides        : libdevmapper.so=1.02-64  libdevmapper-event.so=1.02-64
+Depends On      : bash  glibc  libgcc  libgcc_s.so=1-64  systemd-libs  libudev.so
+Optional Deps   : None
+Required By     : cryptsetup
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 853.13 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Wed Oct 28 06:15:26 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : dotbase
+Version         : 1.0-1
+Description     : dot verify: explicit foreign root
+Architecture    : x86_64
+URL             : https://example.invalid/dotbase
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotdep1
+Optional Deps   : dotopt: only an optional dependency [installed]
+                  dotmissing: not installed at all
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotdep1
+Version         : 1.0-1
+Description     : dot verify: hard dep of dotbase
+Architecture    : x86_64
+URL             : https://example.invalid/dotdep1
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotdep2
+Optional Deps   : None
+Required By     : dotbase
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotdep2
+Version         : 1.0-1
+Description     : dot verify: hard dep of dotdep1
+Architecture    : x86_64
+URL             : https://example.invalid/dotdep2
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotdep1
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotfpkg
+Version         : 1.0-1
+Description     : dot verify: foreign orphan depending on native tree
+Architecture    : x86_64
+URL             : https://example.invalid/dotfpkg
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : tree
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotleaf
+Version         : 1.0-1
+Description     : dot verify: unrequired foreign dep (level 1)
+Architecture    : x86_64
+URL             : https://example.invalid/dotleaf
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotmid
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotmid
+Version         : 1.0-1
+Description     : dot verify: required only by an orphan (level 2)
+Architecture    : x86_64
+URL             : https://example.invalid/dotmid
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotleaf
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotopt
+Version         : 1.0-1
+Description     : dot verify: optdepend-only foreign package
+Architecture    : x86_64
+URL             : https://example.invalid/dotopt
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : None
+Optional For    : dotbase
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide
+Version         : 1.0-1
+Description     : dot verify: has many dependants to force line wrapping
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : dotwide-consumer-01  dotwide-consumer-02  dotwide-consumer-03  dotwide-consumer-04  dotwide-consumer-05  dotwide-consumer-06  dotwide-consumer-07  dotwide-consumer-08
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-01
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-01
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-02
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-02
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-03
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-03
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-04
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-04
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-05
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-05
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-06
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-06
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-07
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-07
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : dotwide-consumer-08
+Version         : 1.0-1
+Description     : dot verify: depends on dotwide
+Architecture    : x86_64
+URL             : https://example.invalid/dotwide-consumer-08
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : dotwide
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : None
+
+Name            : e2fsprogs
+Version         : 1.47.4-1
+Description     : Ext2/3/4 filesystem utilities
+Architecture    : x86_64
+URL             : http://e2fsprogs.sourceforge.net
+Licenses        : GPL  LGPL  MIT
+Groups          : None
+Provides        : libcom_err.so=2-64  libe2p.so=2-64  libext2fs.so=2-64  libss.so=2-64
+Depends On      : sh  util-linux-libs
+Optional Deps   : lvm2: for e2scrub
+                  util-linux: for e2scrub [installed]
+                  smtp-forwarder: for e2scrub_fail script
+Required By     : krb5
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 5.28 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sat Mar  7 16:05:26 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : expat
+Version         : 2.11.0-1
+Description     : An XML parser library
+Architecture    : x86_64
+URL             : https://libexpat.github.io/
+Licenses        : MIT
+Groups          : None
+Provides        : libexpat.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : dbus  dbus-broker  git  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 568.36 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Mon Nov 23 18:22:02 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : file
+Version         : 5.48-1
+Description     : File type identification utility
+Architecture    : x86_64
+URL             : https://www.darwinsys.com/file/
+Licenses        : BSD-2-Clause-Darwin
+Groups          : None
+Provides        : libmagic.so=1-64
+Depends On      : glibc  bzip2  libbz2.so=1.0-64  libseccomp  libseccomp.so=2-64  xz  liblzma.so=5-64  zlib  libz.so=1-64  zstd  libzstd.so=1-64
+Optional Deps   : None
+Required By     : base  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 10.53 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Tue Jun  9 05:08:20 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : filesystem
+Version         : 2025.10.12-1
+Description     : Base Arch Linux files
+Architecture    : any
+URL             : https://archlinux.org
+Licenses        : 0BSD
+Groups          : None
+Provides        : None
+Depends On      : iana-etc
+Optional Deps   : None
+Required By     : base  glibc
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 23.98 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Oct 12 16:21:41 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : findutils
+Version         : 4.11.0-1
+Description     : GNU utilities to locate files
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/findutils/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : base  ca-certificates-utils  libmakepkg-dropins
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1919.11 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Sun Jul 12 20:12:54 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gawk
+Version         : 5.4.1-1
+Description     : GNU version of awk
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/gawk/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : awk
+Depends On      : sh  glibc  mpfr
+Optional Deps   : None
+Required By     : base  libmakepkg-dropins  pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 4.09 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Fri Jul 10 16:16:11 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gcc-libs
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Runtime libraries shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : gcc-libs-multilib
+Depends On      : glibc>=2.27  libasan  libatomic  libgcc  libgfortran  libgomp  libhwasan  liblsan  libobjc  libquadmath  libstdc++  libtsan  libubsan
+Optional Deps   : None
+Required By     : base  libnl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 0.00 B
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gdbm
+Version         : 1.26-2
+Description     : GNU database library
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/gdbm/gdbm.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : libgdbm_compat.so=4-64  libgdbm.so=6-64
+Depends On      : glibc  sh  readline  libreadline.so=8-64
+Optional Deps   : None
+Required By     : libsasl  perl  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 735.11 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Thu Jan  8 09:33:10 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gettext
+Version         : 1.0-2
+Description     : GNU internationalization library
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/gettext/
+Licenses        : GFDL-1.2-only  GPL-2.0-only  GPL-2.0-or-later  LGPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : acl  attr  curl  glibc  json-c  libgcc  libgomp  libstdc++  gnulib-l10n  libunistring  libxml2  ncurses  sh
+Optional Deps   : git: for autopoint infrastructure updates [installed]
+                  appstream: for appstream support
+Required By     : base  pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.79 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Sun Feb 15 09:16:12 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : git
+Version         : 2.56.1-1
+Description     : the fast distributed version control system
+Architecture    : x86_64
+URL             : https://git-scm.com/
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : curl  expat  perl  perl-error  perl-mailtools  openssl  pcre2  grep  shadow  zlib-ng
+Optional Deps   : git-zsh-completion: upstream zsh completion
+                  tk: gitk and git gui
+                  openssh: ssh transport and crypto
+                  man: show help with `git command --help`
+                  perl-libwww: git svn
+                  perl-term-readkey: git svn and interactive.singlekey setting
+                  perl-io-socket-ssl: git send-email TLS support
+                  perl-authen-sasl: git send-email TLS support
+                  perl-cgi: gitweb (web interface) support
+                  python: git svn & git p4 [installed]
+                  subversion: git svn
+                  org.freedesktop.secrets: keyring credential helper
+                  libsecret: libsecret credential helper [installed]
+                  less: the default pager for git [installed]
+Required By     : None
+Optional For    : gettext
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 33.54 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Tue Nov 10 19:13:57 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Explicitly installed
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : glib2
+Version         : 2.90.2-1
+Description     : Low level core library
+Architecture    : x86_64
+URL             : https://gitlab.gnome.org/GNOME/glib
+Licenses        : LGPL-2.1-or-later
+Groups          : None
+Provides        : libglib-2.0.so=0-64  libgio-2.0.so=0-64  libgirepository-2.0.so=0-64  libgmodule-2.0.so=0-64  libgobject-2.0.so=0-64  libgthread-2.0.so=0-64
+Depends On      : bash  glibc  libffi  libsysprof-capture  pcre2  util-linux-libs  zlib  libffi.so=8-64  libmount.so=1-64
+Optional Deps   : dconf: GSettings storage backend
+                  glib2-devel: development tools
+                  gvfs: most gio functionality
+Required By     : libsecret  pinentry
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 38.40 MiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Wed Nov 25 14:53:00 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : glibc
+Version         : 2.44+r95+ga19add984c22-1
+Description     : GNU C Library
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libc
+Licenses        : GPL-2.0-or-later  LGPL-2.1-or-later
+Groups          : None
+Provides        : None
+Depends On      : linux-api-headers>=4.10  tzdata  filesystem
+Optional Deps   : gd: for memusagestat
+                  perl: for mtrace [installed]
+Required By     : acl  attr  audit  base  bash  binutils  brotli  bzip2  coreutils  cryptsetup  dbus  dbus-broker  device-mapper  expat  file  findutils  gawk  gcc-libs  gdbm  gettext  glib2  gmp  gnupg  gnutls  gpgme  grep  gzip  icu  iproute2  iptables  jansson  jq  json-c  kbd  keyutils  kmod  krb5  leancrypto  less  libarchive  libasan  libassuan  libatomic  libbpf  libcap  libcap-ng  libelf  libevent  libffi  libgcc  libgcrypt  libgfortran  libgomp  libgpg-error  libhwasan  libksba  libldap  liblsan  libmnl  libnetfilter_conntrack  libnfnetlink  libnftnl  libnghttp2  libnghttp3  libngtcp2  libnl  libnsl  libobjc  libp11-kit  libpcap  libquadmath  libsasl  libseccomp  libsecret  libssh2  libstdc++  libtasn1  libtirpc  libtsan  libubsan  libunistring  libusb  libverto  libxcrypt  libxml2  lmdb  lz4  mpdecimal  mpfr  ncurses  nettle  nftables  npth  openssl  openssl-3  p11-kit  pacman  pam  pciutils  pcre2  perl  pinentry  popt  procps-ng  readline  sed  shadow  sqlite  systemd  systemd-libs  tar  tpm2-tss  tree  util-linux  util-linux-libs  xz  zlib  zlib-ng  zstd
+Optional For    : tzdata
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 50.67 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Tue Dec  8 18:06:23 2026
+Install Date    : Wed Dec  9 10:40:46 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gmp
+Version         : 6.3.0-3
+Description     : A free library for arbitrary precision arithmetic
+Architecture    : x86_64
+URL             : https://gmplib.org/
+Licenses        : GPL-2.0-or-later  LGPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : libgcc  libstdc++  glibc
+Optional Deps   : None
+Required By     : coreutils  gnutls  mpfr  nettle  nftables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1036.73 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Mon Feb 16 08:17:31 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gnulib-l10n
+Version         : 20241231-1
+Description     : The Gnulib localizations
+Architecture    : any
+URL             : https://www.gnu.org/software/gnulib/
+Licenses        : LGPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : gettext
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 629.07 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Dec 31 17:20:06 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gnupg
+Version         : 2.4.9-4
+Description     : Complete and free implementation of the OpenPGP standard
+Architecture    : x86_64
+URL             : https://www.gnupg.org/
+Licenses        : BSD-2-Clause  BSD-3-Clause  BSD-4-Clause  CC0-1.0  GPL-2.0-or-later  GPL-3.0-or-later  LGPL-2.1-or-later  LGPL-3.0-or-later OR GPL-2.0-or-later  MIT  Unicode-TOU
+Groups          : None
+Provides        : None
+Depends On      : glibc  gnutls  libgcrypt  libgpg-error  libksba  libldap  libusb  pinentry  sh  sqlite  tpm2-tss  zlib  bzip2  libbz2.so=1.0-64  libassuan  libassuan.so=9-64  npth  libnpth.so=0-64  readline  libreadline.so=8-64
+Optional Deps   : pcsclite: for using scdaemon not with the gnupg internal card driver
+Required By     : gpgme  pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 10.41 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Thu Oct 29 09:34:21 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : gnutls
+Version         : 3.8.14-1
+Description     : A library which provides a secure layer over a reliable transport layer
+Architecture    : x86_64
+URL             : https://www.gnutls.org/
+Licenses        : GPL-3.0-or-later AND LGPL-2.1-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  gmp  libtasn1  zlib  nettle  leancrypto  libstdc++  libgcc  libp11-kit  libidn2  zstd  libidn2.so=0-64  libunistring  brotli
+Optional Deps   : tpm2-tss: support for TPM2 wrapped keys [installed]
+Required By     : gnupg  libngtcp2
+Optional For    : systemd
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.30 MiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Thu Nov 19 16:36:08 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gpgme
+Version         : 2.3.1-1
+Description     : C wrapper library for GnuPG
+Architecture    : x86_64
+URL             : https://www.gnupg.org/related_software/gpgme/
+Licenses        : GPL-2.0-or-later  LGPL-2.0-or-later  LGPL-2.1-or-later  MIT
+Groups          : None
+Provides        : libgpgme.so=45-64
+Depends On      : glibc  libassuan  libassuan.so=9-64  libgpg-error  gnupg>=2
+Optional Deps   : None
+Required By     : pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 790.64 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Sat Nov 21 13:29:44 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : grep
+Version         : 3.12-2
+Description     : A string search utility
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/grep/
+Licenses        : GPL3
+Groups          : None
+Provides        : None
+Depends On      : glibc  pcre2
+Optional Deps   : None
+Required By     : base  git  libmakepkg-dropins  pacman
+Optional For    : gzip  pciutils
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 898.67 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Wed Apr 23 08:22:35 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : gzip
+Version         : 1.15-1
+Description     : GNU compression utility
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/gzip/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  sh  coreutils  sed
+Optional Deps   : diffutils: zdiff/zcmp support
+                  grep: zegrep/zfgrep/zforce/zgrep support [installed]
+                  less: zless support [installed]
+                  util-linux: zmore support [installed]
+Required By     : base  kbd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 170.57 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Sep 20 09:04:06 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : hwdata
+Version         : 0.412-1
+Description     : hardware identification databases
+Architecture    : any
+URL             : https://github.com/vcrhonek/hwdata
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : pciutils  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : hwids
+Installed Size  : 10.08 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Sun Oct  4 10:00:06 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : iana-etc
+Version         : 20260617-1
+Description     : /etc/protocols and /etc/services provided by IANA
+Architecture    : any
+URL             : https://www.iana.org/protocols
+Licenses        : custom:none
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : filesystem
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 4.02 MiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sun Jun 21 14:40:13 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : icu
+Version         : 78.3-1
+Description     : International Components for Unicode library
+Architecture    : x86_64
+URL             : https://icu.unicode.org
+Licenses        : LicenseRef-Unicode-3.0  BSD-2-Clause  BSD-3-Clause  NAIST-2003
+Groups          : None
+Provides        : libicudata.so=78-64  libicui18n.so=78-64  libicuio.so=78-64  libicutest.so=78-64  libicutu.so=78-64  libicuuc.so=78-64
+Depends On      : glibc  libstdc++  libgcc  sh
+Optional Deps   : None
+Required By     : libxml2
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 43.23 MiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Tue Mar 17 20:50:34 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : iproute2
+Version         : 7.3.0-1
+Description     : IP Routing Utilities
+Architecture    : x86_64
+URL             : https://git.kernel.org/pub/scm/network/iproute2/iproute2.git
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : iproute
+Depends On      : glibc  libxtables.so=12-64  libcap  libcap.so=2-64  libelf  libbpf  libbpf.so=1-64
+Optional Deps   : db: userspace arp daemon
+                  linux-atm: ATM support
+                  python: for routel [installed]
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.11 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Wed Oct 21 07:32:17 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : iptables
+Version         : 1:1.8.13-1
+Description     : Linux kernel packet control tool (using nft interface)
+Architecture    : x86_64
+URL             : https://www.netfilter.org/projects/iptables/index.html
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : iptables-nft  libip4tc.so=2-64  libip6tc.so=2-64  libipq.so=0-64  libxtables.so=12-64  arptables  ebtables
+Depends On      : bash  glibc  libmnl  libnetfilter_conntrack  libnfnetlink  libnftnl  libpcap  nftables
+Optional Deps   : None
+Required By     : iproute2
+Optional For    : systemd
+Conflicts With  : arptables  ebtables
+Replaces        : iptables-nft
+Installed Size  : 2.35 MiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Thu Apr  9 09:36:39 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : iputils
+Version         : 20250605-1
+Description     : Network monitoring tools, including ping
+Architecture    : x86_64
+URL             : https://github.com/iputils/iputils
+Licenses        : BSD-3-Clause  GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : libcap  libidn2
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : arping  netkit-base
+Replaces        : netkit-base
+Installed Size  : 665.05 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Thu Jun  5 19:01:53 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : jansson
+Version         : 2.15.1-1
+Description     : C library for encoding, decoding and manipulating JSON data
+Architecture    : x86_64
+URL             : https://www.digip.org/jansson/
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : binutils  nftables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 280.52 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Wed Jul  1 18:55:24 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : jq
+Version         : 1.8.2-1
+Description     : Command-line JSON processor
+Architecture    : x86_64
+URL             : https://jqlang.github.io/jq/
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : glibc  oniguruma
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 480.87 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Sat Jun 20 17:10:39 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : json-c
+Version         : 0.19-1
+Description     : JSON implementation in C
+Architecture    : x86_64
+URL             : https://github.com/json-c/json-c/wiki
+Licenses        : MIT
+Groups          : None
+Provides        : libjson-c.so=5-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : cryptsetup  gettext  libelf  tpm2-tss
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 198.43 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Sat Jun 27 18:31:18 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : kbd
+Version         : 2.10.0-1
+Description     : Keytable files and keyboard utilities
+Architecture    : x86_64
+URL             : http://www.kbd-project.org
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : vlock
+Depends On      : glibc  gzip  pam
+Optional Deps   : None
+Required By     : systemd
+Optional For    : None
+Conflicts With  : vlock
+Replaces        : vlock
+Installed Size  : 3.29 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Sun May 31 08:43:25 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : keyutils
+Version         : 1.6.3-4
+Description     : Linux Key Management Utilities
+Architecture    : x86_64
+URL             : https://www.kernel.org/
+Licenses        : GPL-2.0-or-later  LGPL-2.1-or-later
+Groups          : None
+Provides        : libkeyutils.so=1-64
+Depends On      : glibc  sh
+Optional Deps   : None
+Required By     : krb5
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 206.34 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Apr 12 20:25:34 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : kmod
+Version         : 34.4-1
+Description     : Linux kernel module management tools and library
+Architecture    : x86_64
+URL             : https://git.kernel.org/pub/scm/utils/kernel/kmod/kmod.git
+Licenses        : LGPL-2.1-or-later  GPL-2.0-or-later
+Groups          : None
+Provides        : libkmod.so=2-64
+Depends On      : glibc  zlib  openssl  xz  zstd
+Optional Deps   : None
+Required By     : pciutils  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 346.91 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov 23 19:14:23 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : krb5
+Version         : 1.22.2-2
+Description     : The Kerberos network authentication system
+Architecture    : x86_64
+URL             : https://web.mit.edu/kerberos/
+Licenses        : custom
+Groups          : None
+Provides        : libgssapi_krb5.so=2-64  libgssrpc.so=4-64  libk5crypto.so=3-64  libkadm5clnt_mit.so=12-64  libkadm5srv_mit.so=12-64  libkdb5.so=10-64  libkdb_ldap.so=1-64  libkrad.so=0-64  libkrb5.so=3-64  libkrb5support.so=0-64
+Depends On      : bash  e2fsprogs  glibc  keyutils  libldap  libverto-module-base  openssl  lmdb  libcom_err.so=2-64  libkeyutils.so=1-64  libss.so=2-64  libverto.so=1-64
+Optional Deps   : None
+Required By     : audit  curl  libtirpc
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 4.72 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 14:10:19 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : leancrypto
+Version         : 1.9.1-1
+Description     : Lean cryptographic library usable for bare-metal environments
+Architecture    : x86_64
+URL             : https://leancrypto.org
+Licenses        : GPL-2.0-or-later  LicenseRef-BSDvariant  LicenseRef-leancrypto
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : gnutls
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.01 MiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Mon Sep 28 14:52:47 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : less
+Version         : 1:710-1
+Description     : A terminal based program for viewing text files
+Architecture    : x86_64
+URL             : https://www.greenwoodsoftware.com/less/
+Licenses        : GPL-3.0-or-later OR LicenseRef-Less
+Groups          : None
+Provides        : None
+Depends On      : glibc  ncurses  pcre2
+Optional Deps   : None
+Required By     : None
+Optional For    : git  gzip
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 337.67 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Thu Sep 17 19:42:04 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : libarchive
+Version         : 3.8.11-2
+Description     : Multi-format archive and compression library
+Architecture    : x86_64
+URL             : https://libarchive.org/
+Licenses        : BSD-2-Clause  BSD-4-Clause-UC  Apache-2.0 OR CC0-1.0 OR OpenSSL
+Groups          : None
+Provides        : libarchive.so=13-64
+Depends On      : acl  bzip2  glibc  libxml2  lz4  openssl  xz  zlib  zstd  libacl.so=1-64  libbz2.so=1.0-64  libxml2.so=16-64  libcrypto.so=4-64  liblzma.so=5-64  libz.so=1-64  libzstd.so=1-64
+Optional Deps   : None
+Required By     : pacman
+Optional For    : systemd
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1311.08 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sat Oct 31 15:23:33 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libasan
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Address Sanitizer runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libasan.so=8-64
+Depends On      : glibc>=2.27  libgcc  libstdc++
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1927.85 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libassuan
+Version         : 3.0.0-1
+Description     : IPC library used by some GnuPG related software
+Architecture    : x86_64
+URL             : https://www.gnupg.org/related_software/libassuan/
+Licenses        : FSFULLR  GPL-2.0-or-later  LGPL-2.1-or-later
+Groups          : None
+Provides        : libassuan.so=9-64
+Depends On      : glibc  libgpg-error  sh
+Optional Deps   : None
+Required By     : gnupg  gpgme  pinentry
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 239.46 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Wed Jul 17 09:54:50 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libatomic
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : GNU Atomic library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libatomic.so=1-64
+Depends On      : glibc>=2.27
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 37.20 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libbpf
+Version         : 1.8.0-1
+Description     : Library for loading eBPF programs and reading and manipulating eBPF objects from user-space
+Architecture    : x86_64
+URL             : https://github.com/libbpf/libbpf
+Licenses        : LGPL-2.1-only OR BSD-2-Clause
+Groups          : None
+Provides        : libbpf.so=1-64
+Depends On      : glibc  libelf  linux-api-headers  zlib
+Optional Deps   : None
+Required By     : iproute2
+Optional For    : systemd
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 907.87 KiB
+Packager        : Levente Polyak <anthraxx@archlinux.org>
+Build Date      : Sun Oct 11 13:47:26 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libcap
+Version         : 2.78-1
+Description     : POSIX 1003.1e capabilities
+Architecture    : x86_64
+URL             : https://sites.google.com/site/fullycapable/
+Licenses        : BSD-3-Clause OR GPL-2.0-only
+Groups          : None
+Provides        : libcap.so=2-64  libpsx.so=2-64
+Depends On      : glibc  pam
+Optional Deps   : None
+Required By     : coreutils  iproute2  iputils
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.08 MiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Mon Apr  6 17:07:07 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libcap-ng
+Version         : 1.0-1
+Description     : A library for Linux that makes using posix capabilities easy
+Architecture    : x86_64
+URL             : https://people.redhat.com/sgrubb/libcap-ng/
+Licenses        : GPL-2.0-or-later  LGPL-2.1-or-later
+Groups          : None
+Provides        : libcap-ng.so=0-64  libdrop_ambient.so=0-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : audit  dbus  dbus-broker  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 181.80 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Wed Dec  2 10:23:03 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libelf
+Version         : 0.197-1
+Description     : Handle ELF object files and DWARF debugging information (libraries)
+Architecture    : x86_64
+URL             : https://sourceware.org/elfutils/
+Licenses        : GPL-2.0-or-later OR LGPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : bzip2  libbz2.so=1.0-64  curl  libcurl.so=4-64  glibc  json-c  xz  liblzma.so=5-64  zlib  zstd  libzstd.so=1-64
+Optional Deps   : None
+Required By     : binutils  iproute2  libbpf  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.33 MiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Tue Oct 20 02:02:53 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libevent
+Version         : 2.1.13-3
+Description     : Event notification library
+Architecture    : x86_64
+URL             : https://libevent.org/
+Licenses        : BSD-3-Clause-Modification
+Groups          : None
+Provides        : libevent-2.1.so=7-64  libevent_core-2.1.so=7-64  libevent_extra-2.1.so=7-64  libevent_openssl-2.1.so=7-64  libevent_pthreads-2.1.so=7-64
+Depends On      : glibc  openssl
+Optional Deps   : python: event_rpcgen.py [installed]
+Required By     : libverto
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1242.89 KiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 12:32:09 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libffi
+Version         : 3.8.3-1
+Description     : Portable foreign function interface library
+Architecture    : x86_64
+URL             : https://sourceware.org/libffi/
+Licenses        : MIT
+Groups          : None
+Provides        : libffi.so=8-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : glib2  libp11-kit  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 128.20 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Fri Dec  4 15:46:54 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libgcc
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Low-level runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libgcc_s.so=1-64
+Depends On      : glibc>=2.27
+Optional Deps   : None
+Required By     : binutils  db5.3  dbus-broker  device-mapper  gcc-libs  gettext  gmp  gnutls  icu  libasan  libgfortran  libhwasan  liblsan  libobjc  libquadmath  libstdc++  libtsan  libubsan  mpdecimal  ncurses  systemd  systemd-libs  util-linux  zstd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 181.48 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libgcrypt
+Version         : 1.12.4-1
+Description     : General purpose cryptographic library based on the code from GnuPG
+Architecture    : x86_64
+URL             : https://www.gnupg.org
+Licenses        : BSD-3-Clause  BSD-3-Clause OR GPL-2.0-only  GPL-2.0-or-later  LGPL-2.0-or-later  LGPL-2.1-or-later  X11  LicenseRef-scancode-public-domain  LicenseRef-OCB1
+Groups          : None
+Provides        : None
+Depends On      : libgpg-error  glibc
+Optional Deps   : None
+Required By     : gnupg  libsecret  systemd  systemd-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2005.00 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Fri Sep 11 18:48:56 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libgfortran
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Runtime libraries shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libgfortran.so=5-64
+Depends On      : glibc>=2.27  libgcc
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.51 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libgomp
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : OpenMP library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libgomp.so=1-64
+Depends On      : glibc>=2.27
+Optional Deps   : None
+Required By     : gcc-libs  gettext
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 436.88 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libgpg-error
+Version         : 1.61-1
+Description     : Support library for libgcrypt
+Architecture    : x86_64
+URL             : https://www.gnupg.org
+Licenses        : LGPL-2.1-or-later  BSD-3-Clause OR LGPL-2.1-or-later  FSFULLR  GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  sh
+Optional Deps   : None
+Required By     : gnupg  gpgme  libassuan  libgcrypt  libksba
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1171.21 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Thu May  7 15:39:48 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libhwasan
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Hardware-assisted Address Sanitizer runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libhwasan.so=0-64
+Depends On      : glibc>=2.27  libgcc  libstdc++
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 739.79 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libidn2
+Version         : 2.3.8-1
+Description     : Free software implementation of IDNA2008, Punycode and TR46
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libidn/#libidn2
+Licenses        : GPL2  LGPL3
+Groups          : None
+Provides        : libidn2.so=0-64
+Depends On      : libunistring  libunistring.so=5-64
+Optional Deps   : None
+Required By     : curl  gnutls  iputils  libpsl  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 375.48 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Dec  8 10:36:04 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libksba
+Version         : 1.8.1-1
+Description     : Library for working with X.509 certificates, CMS data and related objects
+Architecture    : x86_64
+URL             : https://www.gnupg.org/related_software/libksba/
+Licenses        : GPL-2.0-only  GPL-3.0-only  LGPL-3.0-only
+Groups          : None
+Provides        : None
+Depends On      : bash  libgpg-error  glibc
+Optional Deps   : None
+Required By     : gnupg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 343.33 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Thu Aug 27 18:09:07 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libldap
+Version         : 2.7.2-3
+Description     : Lightweight Directory Access Protocol (LDAP) client libraries
+Architecture    : x86_64
+URL             : https://www.openldap.org/
+Licenses        : OLDAP-2.8
+Groups          : None
+Provides        : None
+Depends On      : glibc  libsasl  libsasl2.so=3-64  openssl  libcrypto.so=4-64
+Optional Deps   : None
+Required By     : gnupg  krb5
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 661.47 KiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 12:39:44 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : liblsan
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Leak Sanitizer runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : liblsan.so=0-64
+Depends On      : glibc>=2.27  libgcc  libstdc++
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 559.78 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libmakepkg-dropins
+Version         : 20-2
+Description     : Features that can be dropped into libmakepkg to extend the functionality of makepkg
+Architecture    : any
+URL             : https://gitlab.archlinux.org/pacman/libmakepkg-dropins
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : awk  bash  coreutils  findutils  grep  sed  binutils
+Optional Deps   : None
+Required By     : pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 11.22 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Mon Aug 10 14:17:05 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libmnl
+Version         : 1.0.5-2
+Description     : Minimalistic user-space library oriented to Netlink developers.
+Architecture    : x86_64
+URL             : https://www.netfilter.org/projects/libmnl/
+Licenses        : LGPL2.1
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : iptables  libnetfilter_conntrack  libnftnl  nftables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 34.19 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Mar 17 22:37:20 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnetfilter_conntrack
+Version         : 1.1.1-1
+Description     : Library providing an API to the in-kernel connection tracking state table
+Architecture    : x86_64
+URL             : https://www.netfilter.org/projects/libnetfilter_conntrack/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  libnfnetlink  libmnl
+Optional Deps   : None
+Required By     : iptables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 160.21 KiB
+Packager        : Sébastien Luttringer <seblu@archlinux.org>
+Build Date      : Tue Apr 21 11:39:20 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnfnetlink
+Version         : 1.0.2-2
+Description     : Low-level library for netfilter related kernel/userspace communication
+Architecture    : x86_64
+URL             : https://www.netfilter.org/projects/libnfnetlink/
+Licenses        : GPL
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : iptables  libnetfilter_conntrack
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 46.10 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Mar 17 22:37:57 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnftnl
+Version         : 1.3.2-1
+Description     : Netfilter library providing interface to the nf_tables subsystem
+Architecture    : x86_64
+URL             : https://netfilter.org/projects/libnftnl/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  libmnl
+Optional Deps   : None
+Required By     : iptables  nftables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 265.14 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Tue Sep  1 07:42:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnghttp2
+Version         : 1.71.0-1
+Description     : Framing layer of HTTP/2 is implemented as a reusable C library
+Architecture    : x86_64
+URL             : https://nghttp2.org/
+Licenses        : MIT
+Groups          : None
+Provides        : libnghttp2.so=14-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : curl
+Optional For    : None
+Conflicts With  : nghttp2<1.20.0-2
+Replaces        : None
+Installed Size  : 403.79 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov  2 13:19:43 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnghttp3
+Version         : 1.19.0-1
+Description     : HTTP/3 library written in C
+Architecture    : x86_64
+URL             : https://github.com/ngtcp2/nghttp3
+Licenses        : MIT
+Groups          : None
+Provides        : libnghttp3.so=9-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : curl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 279.98 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov  2 13:19:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libngtcp2
+Version         : 1.26.0-2
+Description     : Implementation of IETF QUIC protocol
+Architecture    : x86_64
+URL             : https://github.com/ngtcp2/ngtcp2
+Licenses        : MIT
+Groups          : None
+Provides        : libngtcp2.so=16-64  libngtcp2_crypto_gnutls.so=8-64  libngtcp2_crypto_ossl.so=0-64
+Depends On      : glibc  openssl  libssl.so=4-64  gnutls
+Optional Deps   : None
+Required By     : curl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 770.67 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov  2 13:21:42 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnl
+Version         : 3.12.0-1
+Description     : Library for applications dealing with netlink sockets
+Architecture    : x86_64
+URL             : https://github.com/thom311/libnl/
+Licenses        : LGPL-2.1-only
+Groups          : None
+Provides        : libnl-3.so=200-64  libnl-cli-3.so=200-64  libnl-genl-3.so=200-64  libnl-idiag-3.so=200-64  libnl-nf-3.so=200-64  libnl-route-3.so=200-64  libnl-xfrm-3.so=200-64
+Depends On      : glibc  gcc-libs
+Optional Deps   : None
+Required By     : libpcap
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.12 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Fri Dec  5 10:09:57 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libnsl
+Version         : 2.0.1-2
+Description     : Public client interface library for NIS(YP)
+Architecture    : x86_64
+URL             : https://github.com/thkukuk/libnsl
+Licenses        : LGPL-2.1-only
+Groups          : None
+Provides        : libnsl.so=3-64
+Depends On      : glibc  libtirpc
+Optional Deps   : None
+Required By     : pam  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 70.13 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Wed May 13 21:04:20 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libobjc
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Ojective-C runtime libraries shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libobjc.so=4-64
+Depends On      : glibc>=2.27  libgcc
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 92.00 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libp11-kit
+Version         : 0.26.6-1
+Description     : Loads and enumerates PKCS#11 modules (library)
+Architecture    : x86_64
+URL             : https://p11-glue.freedesktop.org
+Licenses        : BSD-3-Clause
+Groups          : None
+Provides        : libp11-kit.so=0-64
+Depends On      : glibc  libffi  libtasn1
+Optional Deps   : None
+Required By     : gnutls  p11-kit
+Optional For    : systemd
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.34 MiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Thu Nov 12 17:02:39 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libpcap
+Version         : 1.11.1-1
+Description     : A system-independent interface for user-level packet capture
+Architecture    : x86_64
+URL             : https://www.tcpdump.org/
+Licenses        : BSD-3-Clause
+Groups          : None
+Provides        : libpcap.so=1-64
+Depends On      : glibc  libnl  sh  libdbus-1.so=3-64
+Optional Deps   : None
+Required By     : iptables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 705.00 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Wed Dec  2 10:46:56 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libpsl
+Version         : 0.21.5-2
+Description     : Public Suffix List library
+Architecture    : x86_64
+URL             : https://github.com/rockdaboot/libpsl
+Licenses        : MIT
+Groups          : None
+Provides        : libpsl.so=5-64
+Depends On      : libidn2  libunistring  libidn2.so=0-64  libunistring.so=5-64
+Optional Deps   : None
+Required By     : curl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 222.72 KiB
+Packager        : Levente Polyak <anthraxx@archlinux.org>
+Build Date      : Mon May  6 18:19:53 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libquadmath
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : GCC __float128 library
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libquadmath.so=0-64
+Depends On      : glibc>=2.27  libgcc
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 308.60 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libsasl
+Version         : 2.1.28-6
+Description     : Cyrus Simple Authentication Service Layer (SASL) library
+Architecture    : x86_64
+URL             : https://www.cyrusimap.org/sasl/
+Licenses        : BSD-3-Clause-Attribution
+Groups          : None
+Provides        : libsasl2.so=3-64
+Depends On      : glibc  gdbm  libgdbm.so=6-64  openssl  libcrypto.so=4-64
+Optional Deps   : None
+Required By     : libldap
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 540.42 KiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 12:37:42 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libseccomp
+Version         : 2.6.2-1
+Description     : Enhanced seccomp library
+Architecture    : x86_64
+URL             : https://github.com/seccomp/libseccomp
+Licenses        : LGPL-2.1-only
+Groups          : None
+Provides        : libseccomp.so=2-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : file  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 313.41 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Nov 22 11:00:10 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libsecret
+Version         : 0.21.8.2-1
+Description     : Library for storing and retrieving passwords and other secrets
+Architecture    : x86_64
+URL             : https://gnome.pages.gitlab.gnome.org/libsecret/
+Licenses        : LGPL-2.1-or-later
+Groups          : None
+Provides        : libsecret-1.so=0-64
+Depends On      : glib2  glibc  libgcrypt  tpm2-tss
+Optional Deps   : org.freedesktop.secrets: secret storage backend
+Required By     : pinentry
+Optional For    : git
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1114.07 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Sat Sep 12 23:12:36 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libssh2
+Version         : 1.11.1-8
+Description     : A library implementing the SSH2 protocol as defined by Internet Drafts
+Architecture    : x86_64
+URL             : https://www.libssh2.org/
+Licenses        : BSD-3-Clause
+Groups          : None
+Provides        : libssh2.so=1-64
+Depends On      : glibc  openssl  zlib
+Optional Deps   : None
+Required By     : curl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 502.56 KiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 12:35:54 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libstdc++
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : C++ runtime libraries shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libstdc++.so=6-64
+Depends On      : glibc>=2.27  libgcc
+Optional Deps   : None
+Required By     : binutils  db5.3  gcc-libs  gettext  gmp  gnutls  icu  libasan  libhwasan  liblsan  libtsan  libubsan  mpdecimal  ncurses  zstd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.81 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libsysprof-capture
+Version         : 51.0-1
+Description     : Kernel based performance profiler - capture library
+Architecture    : x86_64
+URL             : https://apps.gnome.org/Sysprof/
+Licenses        : BSD-2-Clause-Patent
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : glib2
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 282.22 KiB
+Packager        : Fabian Bornschein <fabiscafe@archlinux.org>
+Build Date      : Tue Sep 15 20:29:29 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libtasn1
+Version         : 4.21.0-1
+Description     : The ASN.1 library used in GNUTLS
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libtasn1/
+Licenses        : GPL-3.0-or-later  LGPL-2.1-or-later  GFDL-1.3-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : gnutls  libp11-kit  p11-kit
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 277.86 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Thu Jan  8 21:38:35 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libtirpc
+Version         : 1.3.8-1
+Description     : Transport Independent RPC library (SunRPC replacement)
+Architecture    : x86_64
+URL             : http://git.linux-nfs.org/?p=steved/libtirpc.git;a=summary
+Licenses        : SISSL  BSD-3-Clause
+Groups          : None
+Provides        : None
+Depends On      : krb5  glibc
+Optional Deps   : None
+Required By     : libnsl  pam
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 439.37 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Sun Sep 13 18:07:24 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libtsan
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Thread Sanitizer runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libtsan.so=2-64
+Depends On      : glibc>=2.27  libgcc  libstdc++
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1491.84 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libubsan
+Version         : 16.2.1+r23+gd564253eb6c8-1
+Description     : Undefined Behavior Sanitizer runtime library shipped by GCC
+Architecture    : x86_64
+URL             : https://gcc.gnu.org
+Licenses        : GPL-3.0-or-later WITH GCC-exception-3.1  GFDL-1.3-or-later
+Groups          : None
+Provides        : libubsan.so=1-64
+Depends On      : glibc>=2.27  libgcc  libstdc++
+Optional Deps   : None
+Required By     : gcc-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 507.89 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Aug 10 20:04:46 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libunistring
+Version         : 1.5-1
+Description     : Library for manipulating Unicode strings and C strings
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libunistring/
+Licenses        : GPL-2.0-or-later  LGPL-3.0-or-later
+Groups          : None
+Provides        : libunistring.so=5-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : gettext  gnutls  libidn2  libpsl
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.77 MiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Wed Nov 18 14:49:23 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libusb
+Version         : 1.0.30-1
+Description     : Library that provides generic access to USB devices
+Architecture    : x86_64
+URL             : https://libusb.info/
+Licenses        : LGPL-2.1-or-later
+Groups          : None
+Provides        : libusb-1.0.so=0-64
+Depends On      : glibc  systemd-libs  libudev.so=1-64
+Optional Deps   : None
+Required By     : gnupg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 233.02 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Mon May 18 14:03:38 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libverto
+Version         : 0.3.2-6
+Description     : Main event loop abstraction library
+Architecture    : x86_64
+URL             : https://github.com/latchset/libverto
+Licenses        : MIT
+Groups          : None
+Provides        : libverto.so=1-64  libverto-libevent.so=1-64  libverto-module-base
+Depends On      : glibc  libevent
+Optional Deps   : None
+Required By     : krb5
+Optional For    : None
+Conflicts With  : krb5<1.19.3-2  libverto-libevent<0.3.2-4
+Replaces        : libverto-libevent<0.3.2-4
+Installed Size  : 68.39 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Sat Apr 11 17:18:48 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : libxcrypt
+Version         : 4.5.2-1
+Description     : Modern library for one-way hashing of passwords
+Architecture    : x86_64
+URL             : https://github.com/besser82/libxcrypt/
+Licenses        : LGPL
+Groups          : None
+Provides        : libcrypt.so=2-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : pam  perl  python  shadow  systemd  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 195.12 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Nov 10 21:07:47 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : libxml2
+Version         : 2.15.4-1
+Description     : XML C parser and toolkit
+Architecture    : x86_64
+URL             : https://gitlab.gnome.org/GNOME/libxml2/-/wikis/home
+Licenses        : MIT
+Groups          : None
+Provides        : libxml2.so=16-64
+Depends On      : bash  glibc  icu  readline  zlib  libicuuc.so=78-64
+Optional Deps   : python: Python bindings [installed]
+Required By     : gettext  libarchive
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.07 MiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Fri Sep  4 17:29:38 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : licenses
+Version         : 20240728-1
+Description     : A set of common license files
+Architecture    : any
+URL             : https://www.archlinux.org/
+Licenses        : LicenseRef-None
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1579.40 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Jul 28 07:28:19 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : linux-api-headers
+Version         : 7.3-1
+Description     : Kernel headers sanitized for use in userspace
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/libc
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : glibc  libbpf
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.07 MiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Mon Oct 19 08:20:18 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : lmdb
+Version         : 0.9.35-1
+Description     : Symas Lightning Memory-Mapped Database
+Architecture    : x86_64
+URL             : https://symas.com/lmdb
+Licenses        : custom:OpenLDAP
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : krb5
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 413.00 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Sun Mar  8 16:49:49 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : lz4
+Version         : 1:1.11.1-1
+Description     : Extremely fast compression algorithm
+Architecture    : x86_64
+URL             : https://lz4.github.io/lz4/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : liblz4.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : libarchive  systemd  systemd-libs  zstd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 537.11 KiB
+Packager        : Frederik Schwan <freswa@archlinux.org>
+Build Date      : Tue Nov 10 10:11:29 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : mpdecimal
+Version         : 4.0.1-3
+Description     : Package for correctly-rounded arbitrary precision decimal floating point arithmetic
+Architecture    : x86_64
+URL             : https://www.bytereef.org/mpdecimal/index.html
+Licenses        : BSD-2-Clause
+Groups          : None
+Provides        : None
+Depends On      : glibc  libgcc  libstdc++
+Optional Deps   : None
+Required By     : python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 330.92 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sat Mar 14 16:53:30 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : mpfr
+Version         : 4.2.2-1
+Description     : Multiple-precision floating-point library
+Architecture    : x86_64
+URL             : https://www.mpfr.org/
+Licenses        : GPL-3.0-or-later  LGPL-3.0-or-later
+Groups          : None
+Provides        : libmpfr.so=6-64
+Depends On      : glibc  gmp
+Optional Deps   : None
+Required By     : gawk
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1035.32 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Thu Mar 20 16:30:01 2025
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : ncurses
+Version         : 6.6-2
+Description     : System V Release 4.0 curses emulation library
+Architecture    : x86_64
+URL             : https://invisible-island.net/ncurses/ncurses.html
+Licenses        : MIT-open-group
+Groups          : None
+Provides        : libncurses++w.so=6-64  libformw.so=6-64  libmenuw.so=6-64  libpanelw.so=6-64  libncursesw.so=6-64
+Depends On      : glibc  libgcc  libstdc++
+Optional Deps   : bash: for ncursesw6-config [installed]
+Required By     : bash  gettext  less  pinentry  procps-ng  psmisc  readline  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : alacritty-terminfo  rio-terminfo  wezterm-terminfo
+Installed Size  : 4.09 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Mar 22 10:00:45 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : nettle
+Version         : 4.0-1
+Description     : A low-level cryptographic library
+Architecture    : x86_64
+URL             : https://www.lysator.liu.se/~nisse/nettle
+Licenses        : LGPL-3.0-or-later OR GPL-2.0-or-later
+Groups          : None
+Provides        : libnettle.so=9-64  libhogweed.so=7-64
+Depends On      : glibc  gmp
+Optional Deps   : None
+Required By     : gnutls
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1057.71 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Wed Apr 29 19:12:38 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : nftables
+Version         : 1:1.1.7-3
+Description     : Netfilter tables userspace tools
+Architecture    : x86_64
+URL             : https://netfilter.org/projects/nftables/
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : glibc  gmp  jansson  libmnl  libnftnl  readline
+Optional Deps   : python: Python bindings [installed]
+                  python-jsonschema: Python bindings
+Required By     : iptables
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1182.13 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Tue Sep  1 20:06:22 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : npth
+Version         : 1.8-1
+Description     : The new GNU portable threads library
+Architecture    : x86_64
+URL             : https://www.gnupg.org/software/npth/index.html
+Licenses        : LGPL-2.1-or-later
+Groups          : None
+Provides        : libnpth.so=0-64
+Depends On      : glibc  sh
+Optional Deps   : None
+Required By     : gnupg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 86.13 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Thu Nov 28 11:09:05 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : oniguruma
+Version         : 6.9.10-3
+Description     : A regular expressions library
+Architecture    : x86_64
+URL             : https://github.com/kkos/oniguruma
+Licenses        : BSD-2-Clause
+Groups          : None
+Provides        : libonig.so=5-64
+Depends On      : None
+Optional Deps   : None
+Required By     : jq
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 894.12 KiB
+Packager        : Massimiliano Torromeo <mtorromeo@archlinux.org>
+Build Date      : Sat Oct 10 16:58:17 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : openssl
+Version         : 4.1.1-1
+Description     : The Open Source toolkit for cryptography and Transport Layer Security
+Architecture    : x86_64
+URL             : https://www.openssl.org
+Licenses        : Apache-2.0
+Groups          : None
+Provides        : libcrypto.so=4-64  libssl.so=4-64
+Depends On      : brotli  glibc  zlib  zstd
+Optional Deps   : ca-certificates [installed]
+                  perl [installed]
+Required By     : coreutils  cryptsetup  curl  git  kmod  krb5  libarchive  libevent  libldap  libngtcp2  libsasl  libssh2  pacman  systemd  tpm2-tss
+Optional For    : None
+Conflicts With  : None
+Replaces        : openssl-perl  openssl-doc
+Installed Size  : 12.62 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Tue Dec  1 15:29:35 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : openssl-3
+Version         : 3.5.10-1
+Description     : The Open Source toolkit for cryptography and Transport Layer Security; Version 3.5 LTS
+Architecture    : x86_64
+URL             : https://www.openssl.org
+Licenses        : Apache-2.0
+Groups          : None
+Provides        : libcrypto.so=3-64  libssl.so=3-64
+Depends On      : brotli  glibc  zlib  zstd
+Optional Deps   : None
+Required By     : python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 8.54 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Tue Dec  1 15:43:40 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : p11-kit
+Version         : 0.26.6-1
+Description     : Loads and enumerates PKCS#11 modules
+Architecture    : x86_64
+URL             : https://p11-glue.freedesktop.org
+Licenses        : BSD-3-Clause
+Groups          : None
+Provides        : None
+Depends On      : coreutils  glibc  libtasn1  libp11-kit=0.26.6-1  libp11-kit.so=0-64
+Optional Deps   : None
+Required By     : ca-certificates-utils
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1263.13 KiB
+Packager        : Jan Alexander Steffens (heftig) <heftig@archlinux.org>
+Build Date      : Thu Nov 12 17:02:39 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : pacman
+Version         : 7.1.0.r9.g54d9411-4
+Description     : A library-based package manager with dependency support
+Architecture    : x86_64
+URL             : https://www.archlinux.org/pacman/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : libalpm.so=16-64
+Depends On      : bash  coreutils  curl  libcurl.so=4-64  gawk  gettext  glibc  gnupg  gpgme  libgpgme.so=45-64  grep  libarchive  libarchive.so=13-64  openssl  libcrypto.so=4-64  pacman-mirrorlist  systemd  libmakepkg-dropins
+Optional Deps   : base-devel: required to use makepkg
+                  perl-locale-gettext: translation support in makepkg-template
+Required By     : archlinux-keyring  base  pyalpm
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 5.04 MiB
+Packager        : Pierre Schmitz <pierre@archlinux.org>
+Build Date      : Sat Oct 24 13:09:41 2026
+Install Date    : Wed Dec  9 10:40:46 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pacman-mirrorlist
+Version         : 20260610-1
+Description     : Arch Linux mirror list for use by pacman
+Architecture    : any
+URL             : https://www.archlinux.org/mirrorlist/
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : pacman
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 26.65 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Wed Jun 10 04:33:38 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pam
+Version         : 1.7.3-1
+Description     : PAM (Pluggable Authentication Modules) library
+Architecture    : x86_64
+URL             : http://linux-pam.org
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : libpam.so=0-64  libpamc.so=0-64  libpam_misc.so=0-64
+Depends On      : audit  glibc  libaudit.so=1-64  libcrypt.so=2-64  libnsl  libtirpc  libxcrypt  pambase  systemd-libs
+Optional Deps   : None
+Required By     : kbd  libcap  shadow  systemd  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.94 MiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Sun Sep 27 06:23:25 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pambase
+Version         : 20260616-1
+Description     : Base PAM configuration for services
+Architecture    : any
+URL             : https://www.archlinux.org
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : pam
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.73 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Jun 16 04:40:03 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pciutils
+Version         : 3.15.0-1
+Description     : PCI bus configuration space access library and tools
+Architecture    : x86_64
+URL             : https://mj.ucw.cz/sw/pciutils/
+Licenses        : GPL-2.0-only
+Groups          : None
+Provides        : None
+Depends On      : glibc  hwdata  kmod  systemd-libs
+Optional Deps   : which: for update-pciids
+                  grep: for update-pciids [installed]
+                  curl: for update-pciids [installed]
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 417.97 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Apr  7 10:03:11 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pcre2
+Version         : 10.49-1
+Description     : A library that implements Perl 5-style regular expressions. 2nd version
+Architecture    : x86_64
+URL             : https://github.com/PCRE2Project/pcre2
+Licenses        : BSD-2-Clause  BSD-3-Clause WITH PCRE2-exception
+Groups          : None
+Provides        : libpcre2-8.so=0-64  libpcre2-16.so=0-64  libpcre2-32.so=0-64  libpcre2-posix.so=3-64
+Depends On      : bzip2  glibc  readline  zlib
+Optional Deps   : sh: for pcre2-config [installed]
+Required By     : git  glib2  grep  less  systemd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 7.11 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Mon Sep 28 15:19:41 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : perl
+Version         : 5.44.0-1
+Description     : A highly capable, feature-rich programming language
+Architecture    : x86_64
+URL             : https://www.perl.org
+Licenses        : Artistic-1.0-Perl  GPL-1.0-or-later
+Groups          : None
+Provides        : perl-archive-tar=3.12  perl-attribute-handlers=1.03  perl-autodie=2.37  perl-autoloader=5.74  perl-autouse=1.11  perl-base=2.27  perl-bignum=0.67  perl-carp=1.54  perl-compress-raw-bzip2=2.218  perl-compress-raw-zlib=2.222  perl-config-perl-v=0.39  perl-constant=1.33  perl-cpan-meta-requirements=2.145  perl-cpan-meta-yaml=0.020  perl-cpan-meta=2.150013  perl-cpan=2.38  perl-data-dumper=2.192  perl-db_file=1.860  perl-devel-ppport=3.73  perl-devel-selfstubber=1.06  perl-digest-md5=2.59  perl-digest-sha=6.04  perl-digest=1.20  perl-dumpvalue=1.21  perl-encode=3.24  perl-encoding-warnings=0.14  perl-env=1.06  perl-experimental=0.036  perl-exporter=5.79  perl-extutils-cbuilder=0.280243  perl-extutils-constant=0.25  perl-extutils-install=2.22  perl-extutils-makemaker=7.78  perl-extutils-manifest=1.75  perl-extutils-parsexs=3.63  perl-extutils-pl2bat=0.005  perl-file-fetch=1.08  perl-file-path=2.18  perl-file-temp=0.2312  perl-filter-simple=0.97  perl-filter-util-call=1.65  perl-findbin=1.54  perl-getopt-long=2.58  perl-http-tiny=0.096  perl-i18n-collate=1.02  perl-i18n-langtags=0.45  perl-if=0.0610  perl-io-compress=2.223  perl-io-socket-ip=0.44  perl-io-zlib=1.15  perl-io=1.56  perl-ipc-cmd=1.04  perl-ipc-sysv=2.09  perl-json-pp=4.16  perl-lib=0.65  perl-libnet=3.15  perl-locale-maketext-simple=0.21_01  perl-locale-maketext=1.33  perl-math-bigint-fastcalc=0.5020  perl-math-bigint=2.005003  perl-math-complex=1.63  perl-memoize=1.17  perl-mime-base64=3.16_01  perl-module-corelist=5.20260708  perl-module-load-conditional=0.74  perl-module-load=0.36  perl-module-loaded=0.08  perl-module-metadata=1.000039  perl-net-ping=2.77  perl-params-check=0.38  perl-parent=0.244  perl-pathtools=3.95  perl-perl-ostype=1.010  perl-perlfaq=5.20250619  perl-perlio-via-quotedprint=0.10  perl-pod-checker=1.77  perl-pod-escapes=1.07  perl-pod-perldoc=3.2801  perl-pod-simple=3.48  perl-pod-usage=2.05  perl-podlators=6.0.2  perl-safe=2.47  perl-scalar-list-utils=1.70  perl-search-dict=1.08  perl-selfloader=1.29  perl-socket=2.041  perl-storable=3.41  perl-sys-syslog=0.36  perl-term-ansicolor=5.01  perl-term-cap=1.18  perl-term-complete=1.403  perl-term-readline=1.17  perl-term-table=0.028  perl-test-harness=3.52  perl-test-simple=1.302219  perl-test=1.31  perl-text-abbrev=1.02  perl-text-balanced=2.07  perl-text-parsewords=3.31  perl-text-tabs=2024.001  perl-thread-queue=3.14  perl-thread-semaphore=2.13  perl-threads-shared=1.73  perl-threads=2.45  perl-tie-file=1.10  perl-tie-refhash=1.41  perl-time-hires=1.9780  perl-time-local=1.35  perl-time-piece=1.41  perl-unicode-collate=1.31  perl-unicode-normalize=1.32  perl-version=0.9934  perl-xsloader=0.32
+Depends On      : gdbm>=1.17  db5.3  glibc  libxcrypt  libcrypt.so=2-64
+Optional Deps   : None
+Required By     : git  perl-error  perl-timedate
+Optional For    : binutils  glibc  openssl
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 72.30 MiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Sat Oct 17 16:20:47 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : perl-error
+Version         : 0.17031-1
+Description     : Perl/CPAN Error module - Error/exception handling in an OO-ish way
+Architecture    : any
+URL             : https://search.cpan.org/dist/Error/
+Licenses        : Artistic-1.0-Perl  GPL-1.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : perl
+Optional Deps   : None
+Required By     : git
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 41.86 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Tue Oct 27 16:47:02 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : perl-mailtools
+Version         : 2.22-3
+Description     : Various e-mail related modules
+Architecture    : any
+URL             : https://metacpan.org/release/MailTools
+Licenses        : PerlArtistic  GPL
+Groups          : None
+Provides        : None
+Depends On      : perl-timedate
+Optional Deps   : None
+Required By     : git
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 104.24 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Sun Dec 14 10:49:41 2025
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : perl-timedate
+Version         : 2.36-1
+Description     : Date formating subroutines
+Architecture    : any
+URL             : https://search.cpan.org/dist/TimeDate/
+Licenses        : GPL-1.0-or-later  Artistic-1.0-Perl
+Groups          : None
+Provides        : timedate
+Depends On      : perl
+Optional Deps   : None
+Required By     : perl-mailtools
+Optional For    : None
+Conflicts With  : None
+Replaces        : timedate
+Installed Size  : 159.57 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Wed Dec  9 03:44:44 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pinentry
+Version         : 1.3.3-1
+Description     : Collection of simple PIN or passphrase entry dialogs which utilize the Assuan protocol
+Architecture    : x86_64
+URL             : https://gnupg.org/related_software/pinentry/
+Licenses        : GPL
+Groups          : None
+Provides        : None
+Depends On      : glibc  ncurses  libassuan  libsecret  glib2  libglib-2.0.so=0-64  libncursesw.so=6-64  libsecret-1.so=0-64
+Optional Deps   : gcr: GNOME backend
+                  gtk3: GTK backend
+                  kguiaddons: Qt6 backend
+                  kwindowsystem: Qt6 backend
+Required By     : gnupg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 675.85 KiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Tue Jul  7 14:58:42 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : popt
+Version         : 1.19-2
+Description     : A commandline option parser
+Architecture    : x86_64
+URL             : https://github.com/rpm-software-management/popt
+Licenses        : custom
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : cryptsetup
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 235.51 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Fri Sep  6 18:34:18 2024
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : procps-ng
+Version         : 4.0.7-1
+Description     : Utilities for monitoring your system and its processes
+Architecture    : x86_64
+URL             : https://gitlab.com/procps-ng/procps
+Licenses        : GPL  LGPL
+Groups          : None
+Provides        : procps  sysvinit-tools  libproc2.so=1-64
+Depends On      : glibc  ncurses  libncursesw.so=6-64  systemd-libs
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : procps  sysvinit-tools
+Replaces        : procps  sysvinit-tools
+Installed Size  : 2.55 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Wed Aug 12 20:36:03 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : psmisc
+Version         : 23.7-2
+Description     : Miscellaneous procfs tools
+Architecture    : x86_64
+URL             : https://gitlab.com/psmisc/psmisc
+Licenses        : GPL
+Groups          : None
+Provides        : None
+Depends On      : ncurses
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 780.64 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Sun Apr 12 20:20:01 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : pyalpm
+Version         : 0.12.1-1
+Description     : Python bindings for libalpm
+Architecture    : x86_64
+URL             : https://gitlab.archlinux.org/archlinux/pyalpm
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : python  pacman
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 240.67 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Mon Nov 23 18:27:08 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python
+Version         : 3.14.10-1
+Description     : The Python programming language
+Architecture    : x86_64
+URL             : https://www.python.org/
+Licenses        : PSF-2.0
+Groups          : None
+Provides        : python3  python-externally-managed
+Depends On      : bzip2  expat  gdbm  libffi  libnsl  libxcrypt  openssl-3  zlib  tzdata  mpdecimal  zstd
+Optional Deps   : python-setuptools: for building Python packages using tooling that is usually bundled with Python [installed]
+                  python-pip: for installing Python packages using tooling that is usually bundled with Python
+                  python-pipx: for installing Python software not packaged on Arch Linux
+                  sqlite: for a default database integration [installed]
+                  xz: for lzma [installed]
+                  tk: for tkinter
+Required By     : pyalpm  python-autocommand  python-build  python-certifi  python-charset-normalizer  python-idna  python-installer  python-jaraco.collections  python-jaraco.context  python-jaraco.functools  python-jaraco.text  python-more-itertools  python-packaging  python-platformdirs  python-pyproject-hooks  python-requests  python-setuptools  python-urllib3  python-wheel
+Optional For    : git  iproute2  libevent  libxml2  nftables  util-linux-libs
+Conflicts With  : None
+Replaces        : python3  python-externally-managed
+Installed Size  : 74.02 MiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Wed Nov  4 18:21:50 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-autocommand
+Version         : 2.2.2-9
+Description     : A library to create a command-line program from a function
+Architecture    : any
+URL             : https://github.com/Lucretiel/autocommand
+Licenses        : LGPL
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-jaraco.text
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 85.84 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Fri Dec 26 14:14:41 2025
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-build
+Version         : 1.6.1-1
+Description     : A simple, correct Python build frontend
+Architecture    : any
+URL             : https://github.com/pypa/build
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python  python-packaging  python-pyproject-hooks
+Optional Deps   : python-pip: to use as the Python package installer (default)
+                  python-uv: to use as the Python package installer
+                  python-virtualenv: to use virtualenv for build isolation
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 337.53 KiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Thu Oct 15 14:09:57 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-certifi
+Version         : 2026.11.20-1
+Description     : Python package for providing Mozilla's CA Bundle (using system CA store)
+Architecture    : any
+URL             : https://github.com/certifi/python-certifi
+Licenses        : MPL-2.0
+Groups          : None
+Provides        : None
+Depends On      : ca-certificates  python
+Optional Deps   : None
+Required By     : python-requests
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 20.39 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sat Nov 21 15:58:26 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-charset-normalizer
+Version         : 3.5.1-1
+Description     : Encoding and language detection alternative to chardet
+Architecture    : any
+URL             : https://github.com/Ousret/charset_normalizer
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-requests
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 643.25 KiB
+Packager        : Daniel M. Capella <polyzen@archlinux.org>
+Build Date      : Sun Aug 30 22:48:52 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-idna
+Version         : 3.21-1
+Description     : Internationalized Domain Names in Applications (IDNA)
+Architecture    : any
+URL             : https://github.com/kjd/idna
+Licenses        : BSD-3-Clause
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-requests
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 696.84 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Fri Dec  4 03:09:56 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-installer
+Version         : 1.1.0-1
+Description     : Low-level library for installing a Python package from a wheel distribution
+Architecture    : any
+URL             : https://github.com/pypa/installer
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 210.78 KiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Thu Oct 15 18:32:26 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-jaraco.collections
+Version         : 5.1.0-3
+Description     : Models and classes to supplement the stdlib 'collections' module.
+Architecture    : any
+URL             : https://github.com/jaraco/jaraco.collections
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python  python-jaraco.text
+Optional Deps   : None
+Required By     : python-setuptools
+Optional For    : None
+Conflicts With  : python-jaraco
+Replaces        : python-jaraco
+Installed Size  : 110.12 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sun Dec 14 15:10:26 2025
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-jaraco.context
+Version         : 6.1.2-1
+Description     : Context managers by jaraco
+Architecture    : any
+URL             : https://github.com/jaraco/jaraco.context
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-jaraco.text
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 59.10 KiB
+Packager        : Carl Smedstad <carsme@archlinux.org>
+Build Date      : Fri Apr  3 20:10:49 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-jaraco.functools
+Version         : 4.1.0-3
+Description     : Functools like those found in stdlib
+Architecture    : any
+URL             : https://github.com/jaraco/jaraco.functools
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python  python-more-itertools
+Optional Deps   : None
+Required By     : python-jaraco.text  python-setuptools
+Optional For    : None
+Conflicts With  : python-jaraco
+Replaces        : python-jaraco
+Installed Size  : 72.88 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sun Dec 14 15:08:08 2025
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-jaraco.text
+Version         : 4.0.0-4
+Description     : Module for text manipulation
+Architecture    : any
+URL             : https://github.com/jaraco/jaraco.text
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python  python-jaraco.functools  python-jaraco.context  python-autocommand  python-more-itertools
+Optional Deps   : python-inflect: for show-newlines script
+Required By     : python-jaraco.collections  python-setuptools
+Optional For    : None
+Conflicts With  : python-jaraco
+Replaces        : python-jaraco
+Installed Size  : 85.26 KiB
+Packager        : Antonio Rojas <arojas@archlinux.org>
+Build Date      : Fri Dec 26 14:17:30 2025
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-more-itertools
+Version         : 11.2.1-1
+Description     : More routines for operating on iterables, beyond itertools
+Architecture    : any
+URL             : https://github.com/more-itertools/more-itertools
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-jaraco.functools  python-jaraco.text  python-setuptools
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 801.77 KiB
+Packager        : George Rawlinson <grawlinson@archlinux.org>
+Build Date      : Tue Oct 20 06:07:48 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-packaging
+Version         : 26.4-1
+Description     : Core utilities for Python packages
+Architecture    : any
+URL             : https://github.com/pypa/packaging
+Licenses        : Apache-2.0 OR BSD-2-Clause
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-build  python-setuptools  python-wheel
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1737.45 KiB
+Packager        : George Rawlinson <grawlinson@archlinux.org>
+Build Date      : Tue Nov 24 03:58:49 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-platformdirs
+Version         : 4.14.10-1
+Description     : A library to determine platform-specific system directories
+Architecture    : any
+URL             : https://github.com/tox-dev/platformdirs
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-setuptools
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1494.71 KiB
+Packager        : George Rawlinson <grawlinson@archlinux.org>
+Build Date      : Wed Dec  9 07:53:06 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-pyproject-hooks
+Version         : 1.3.3-1
+Description     : A low-level library for calling build-backends in pyproject.toml-based project
+Architecture    : any
+URL             : https://github.com/pypa/pyproject-hooks
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : None
+Required By     : python-build
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 115.00 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sun Sep 20 11:59:49 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-requests
+Version         : 2.34.2-1
+Description     : Python HTTP for Humans
+Architecture    : any
+URL             : https://requests.readthedocs.io/
+Licenses        : Apache-2.0
+Groups          : None
+Provides        : None
+Depends On      : ca-certificates  python  python-charset-normalizer  python-idna  python-urllib3  python-certifi
+Optional Deps   : python-chardet: alternative character encoding library
+                  python-pysocks: SOCKS proxy support
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 777.58 KiB
+Packager        : George Rawlinson <grawlinson@archlinux.org>
+Build Date      : Fri May 15 08:57:51 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-setuptools
+Version         : 1:84.2.1-1
+Description     : Easily download, build, install, upgrade, and uninstall Python packages
+Architecture    : any
+URL             : https://pypi.org/project/setuptools/
+Licenses        : MIT
+Groups          : python-build-backend
+Provides        : python-distribute
+Depends On      : python  python-jaraco.collections  python-jaraco.functools  python-jaraco.text  python-more-itertools  python-packaging  python-platformdirs  python-wheel
+Optional Deps   : None
+Required By     : None
+Optional For    : python  python-wheel
+Conflicts With  : None
+Replaces        : python-distribute
+Installed Size  : 4.94 MiB
+Packager        : George Rawlinson <grawlinson@archlinux.org>
+Build Date      : Tue Oct 20 21:49:15 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-urllib3
+Version         : 2.8.0-1
+Description     : HTTP library with thread-safe connection pooling and file post support
+Architecture    : any
+URL             : https://github.com/urllib3/urllib3
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python
+Optional Deps   : python-brotli: Brotli support
+                  python-brotlicffi: Brotli support
+                  python-h2: HTTP/2 support
+                  python-pysocks: SOCKS support
+Required By     : python-requests
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1517.09 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Wed Sep 16 00:33:39 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : python-wheel
+Version         : 0.48.0-1
+Description     : A built-package format for Python
+Architecture    : any
+URL             : https://pypi.python.org/pypi/wheel
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : python  python-packaging
+Optional Deps   : python-keyring: for wheel.signatures
+                  python-xdg: for wheel.signatures
+                  python-setuptools: for legacy bdist_wheel subcommand [installed]
+Required By     : python-setuptools
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 346.67 KiB
+Packager        : Felix Yan <felixonmars@archlinux.org>
+Build Date      : Wed Aug 12 09:15:59 2026
+Install Date    : Wed Dec  9 10:43:56 2026
+Install Reason  : Explicitly installed
+Install Script  : No
+Validated By    : Signature
+
+Name            : readline
+Version         : 8.3.6-1
+Description     : GNU readline library
+Architecture    : x86_64
+URL             : https://tiswww.case.edu/php/chet/readline/rltop.html
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : libhistory.so=8-64  libreadline.so=8-64
+Depends On      : glibc  libncursesw.so=6-64  ncurses
+Optional Deps   : None
+Required By     : bash  gdbm  gnupg  libxml2  nftables  pcre2  sqlite  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1536.64 KiB
+Packager        : Tobias Powalowski <tpowa@archlinux.org>
+Build Date      : Tue Sep 15 19:49:07 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : sed
+Version         : 4.10-2
+Description     : GNU stream editor
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/sed/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  acl
+Optional Deps   : None
+Required By     : base  gzip  libmakepkg-dropins
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 728.13 KiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Sun Aug  9 16:42:42 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : shadow
+Version         : 4.20.4.arch1-1
+Description     : Password and account management tool suite with support for shadow files and PAM
+Architecture    : x86_64
+URL             : https://github.com/shadow-maint/shadow
+Licenses        : 0BSD  BSD-3-Clause
+Groups          : None
+Provides        : None
+Depends On      : glibc  acl  libacl.so=1-64  audit  libaudit.so=1-64  libxcrypt  libcrypt.so=2-64  pam  libpam.so=0-64  libpam_misc.so=0-64
+Optional Deps   : None
+Required By     : base  git  util-linux
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.59 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Sat Nov 28 20:44:08 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : sl
+Version         : 99.0-1
+Description     : dot verify: locally built package shadowing a repo name
+Architecture    : x86_64
+URL             : https://example.invalid/sl
+Licenses        : MIT
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : None
+Required By     : None
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.00 B
+Packager        : dot verify <verify@example.invalid>
+Build Date      : Wed Dec  9 10:43:13 2026
+Install Date    : Wed Dec  9 10:43:16 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : None
+
+Name            : sqlite
+Version         : 3.54.1-1
+Description     : A C library that implements an SQL database engine
+Architecture    : x86_64
+URL             : https://www.sqlite.org/
+Licenses        : LicenseRef-Sqlite
+Groups          : None
+Provides        : sqlite3=3.54.1  libsqlite3.so=0-64
+Depends On      : readline  zlib  glibc
+Optional Deps   : None
+Required By     : gnupg  util-linux-libs
+Optional For    : python
+Conflicts With  : None
+Replaces        : sqlite3
+Installed Size  : 16.98 MiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Sat Oct 31 20:17:45 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : systemd
+Version         : 262.2-1
+Description     : system and service manager
+Architecture    : x86_64
+URL             : https://www.github.com/systemd/systemd
+Licenses        : LGPL-2.1-or-later  CC0-1.0  GPL-2.0-or-later  MIT-0
+Groups          : None
+Provides        : nss-myhostname  systemd-tools=262.2  udev=262.2
+Depends On      : systemd-libs=262.2  acl  bash  cryptsetup  dbus  dbus-units  glibc  kbd  kmod  hwdata  libgcrypt  libxcrypt  libidn2  lz4  pam  libelf  libgcc  libseccomp  util-linux  xz  pcre2  audit  openssl
+Optional Deps   : apparmor: additional security features
+                  curl: systemd-journal-upload, machinectl pull-tar and pull-raw [installed]
+                  gnutls: systemd-journal-gatewayd and systemd-journal-remote [installed]
+                  iptables: firewall features [installed]
+                  libarchive: convert DDIs to tarballs [installed]
+                  libbpf: support BPF programs [installed]
+                  libfido2: unlocking LUKS2 volumes with FIDO2 token
+                  libmicrohttpd: systemd-journal-gatewayd and systemd-journal-remote
+                  libp11-kit: support PKCS#11 [installed]
+                  libpwquality: check password quality
+                  polkit: allow administration as unprivileged user
+                  qemu-base: systemd-vmspawn
+                  qrencode: show QR codes
+                  quota-tools: kernel-level quota management
+                  systemd-sysvcompat: symlink package to provide sysvinit binaries [installed]
+                  systemd-ukify: combine kernel and initrd into a signed Unified Kernel Image
+                  tpm2-tss: unlocking LUKS2 volumes with TPM2 [installed]
+Required By     : base  pacman  systemd-sysvcompat
+Optional For    : None
+Conflicts With  : nss-myhostname  systemd-tools  udev
+Replaces        : nss-myhostname  systemd-tools  udev
+Installed Size  : 40.65 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Thu Nov  5 13:36:31 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : systemd-libs
+Version         : 262.2-1
+Description     : systemd client libraries
+Architecture    : x86_64
+URL             : https://www.github.com/systemd/systemd
+Licenses        : LGPL-2.1-or-later  CC0-1.0  GPL-2.0-or-later WITH Linux-syscall-note
+Groups          : None
+Provides        : libsystemd  libsystemd.so=0-64  libudev.so=1-64
+Depends On      : glibc  libgcc  libgcc_s.so=1-64  libgcrypt  lz4  xz  zstd
+Optional Deps   : None
+Required By     : dbus  dbus-broker  device-mapper  libusb  pam  pciutils  procps-ng  systemd  util-linux
+Optional For    : None
+Conflicts With  : libsystemd
+Replaces        : libsystemd
+Installed Size  : 3.78 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Thu Nov  5 13:36:31 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : systemd-sysvcompat
+Version         : 262.2-1
+Description     : sysvinit compat for systemd
+Architecture    : x86_64
+URL             : https://www.github.com/systemd/systemd
+Licenses        : LGPL-2.1-or-later
+Groups          : None
+Provides        : None
+Depends On      : systemd=262.2
+Optional Deps   : None
+Required By     : base
+Optional For    : systemd
+Conflicts With  : sysvinit
+Replaces        : None
+Installed Size  : 2.84 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Thu Nov  5 13:36:31 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : tar
+Version         : 1.35-5
+Description     : Utility used to store, backup, and transport files
+Architecture    : x86_64
+URL             : https://www.gnu.org/software/tar/
+Licenses        : GPL-3.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc  acl
+Optional Deps   : None
+Required By     : base
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 2.80 MiB
+Packager        : Lukas Fleischer <lfleischer@archlinux.org>
+Build Date      : Wed Aug 19 18:16:01 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : Yes
+Validated By    : Signature
+
+Name            : tpm2-tss
+Version         : 4.2.2s-2
+Description     : Implementation of the TCG Trusted Platform Module 2.0 Software Stack (TSS2)
+Architecture    : x86_64
+URL             : https://github.com/tpm2-software/tpm2-tss
+Licenses        : BSD-2-Clause
+Groups          : None
+Provides        : libtss2-esys.so=0-64  libtss2-fapi.so=1-64  libtss2-mu.so=0-64  libtss2-rc.so=0-64  libtss2-sys.so=1-64  libtss2-tcti-null.so=0-64  libtss2-tctildr.so=0-64
+Depends On      : curl  glibc  json-c  openssl  util-linux-libs  libjson-c.so=5-64
+Optional Deps   : None
+Required By     : gnupg  libsecret
+Optional For    : gnutls  systemd
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.65 MiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Mon Nov 23 13:43:58 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : tree
+Version         : 2.3.2-1
+Description     : A directory listing program displaying a depth indented list of files
+Architecture    : x86_64
+URL             : https://gitlab.com/OldManProgrammer/unix-tree
+Licenses        : GPL-2.0-or-later
+Groups          : None
+Provides        : None
+Depends On      : glibc
+Optional Deps   : None
+Required By     : dotfpkg
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 94.00 KiB
+Packager        : Jelle van der Waa <jelle@archlinux.org>
+Build Date      : Sun Mar 29 14:23:02 2026
+Install Date    : Wed Dec  9 10:42:38 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : tzdata
+Version         : 2026f-1
+Description     : Sources for time zone and daylight saving time data
+Architecture    : x86_64
+URL             : https://www.iana.org/time-zones
+Licenses        : LicenseRef-tz
+Groups          : None
+Provides        : None
+Depends On      : None
+Optional Deps   : bash: for tzselect [installed]
+                  glibc: for zdump, zic [installed]
+Required By     : glibc  python
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1701.63 KiB
+Packager        : Andreas Radke <andyrtr@archlinux.org>
+Build Date      : Sat Oct 31 20:12:58 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : util-linux
+Version         : 2.42.4-1
+Description     : Miscellaneous system utilities for Linux
+Architecture    : x86_64
+URL             : https://github.com/util-linux/util-linux
+Licenses        : BSD-2-Clause  BSD-3-Clause  BSD-4-Clause-UC  GPL-2.0-only  GPL-2.0-or-later  GPL-3.0-or-later  ISC  LGPL-2.1-or-later  LicenseRef-PublicDomain
+Groups          : None
+Provides        : rfkill  hardlink
+Depends On      : util-linux-libs=2.42.4  coreutils  file  libmagic.so=1-64  glibc  libcap-ng  libgcc  libgcc_s.so=1-64  libxcrypt  libcrypt.so=2-64  ncurses  libncursesw.so=6-64  pam  readline  shadow  systemd-libs  libsystemd.so=0-64  libudev.so=1-64  zlib
+Optional Deps   : words: default dictionary for look
+Required By     : base  systemd
+Optional For    : e2fsprogs  gzip
+Conflicts With  : rfkill  hardlink
+Replaces        : rfkill  hardlink
+Installed Size  : 19.96 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Sep 21 11:54:30 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : util-linux-libs
+Version         : 2.42.4-1
+Description     : util-linux runtime libraries
+Architecture    : x86_64
+URL             : https://github.com/util-linux/util-linux
+Licenses        : BSD-2-Clause  BSD-3-Clause  BSD-4-Clause-UC  GPL-2.0-only  GPL-2.0-or-later  GPL-3.0-or-later  ISC  LGPL-2.1-or-later  LicenseRef-PublicDomain
+Groups          : None
+Provides        : libutil-linux  libblkid.so=1-64  libfdisk.so=1-64  libmount.so=1-64  libsmartcols.so=1-64  libuuid.so=1-64
+Depends On      : glibc  sqlite
+Optional Deps   : python: python bindings to libmount [installed]
+Required By     : cryptsetup  e2fsprogs  glib2  tpm2-tss  util-linux
+Optional For    : None
+Conflicts With  : libutil-linux
+Replaces        : libutil-linux
+Installed Size  : 1425.20 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Mon Sep 21 11:54:30 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : xz
+Version         : 5.8.5-1
+Description     : Library and command line tools for XZ and LZMA compressed files
+Architecture    : x86_64
+URL             : https://tukaani.org/xz/
+Licenses        : GPL-2.0-or-later AND 0BSD AND LicenseRef-Public-Domain AND LGPL-2.1-or-later
+Groups          : None
+Provides        : liblzma.so=5-64
+Depends On      : glibc  sh
+Optional Deps   : None
+Required By     : base  file  kmod  libarchive  libelf  systemd  systemd-libs  zstd
+Optional For    : python
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 3.01 MiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Thu Dec  3 20:16:08 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : zlib
+Version         : 1:1.4-1
+Description     : Compression library implementing the deflate compression method found in gzip and PKZIP
+Architecture    : x86_64
+URL             : https://www.zlib.net/
+Licenses        : Zlib
+Groups          : None
+Provides        : libz.so=1-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : binutils  curl  file  glib2  gnupg  gnutls  kmod  libarchive  libbpf  libelf  libssh2  libxml2  openssl  openssl-3  pcre2  python  sqlite  util-linux  zstd
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 228.57 KiB
+Packager        : David Runge <dvzrv@archlinux.org>
+Build Date      : Fri Nov  6 11:51:44 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : zlib-ng
+Version         : 2.3.3-1
+Description     : zlib replacement with optimizations for next generation systems
+Architecture    : x86_64
+URL             : https://github.com/zlib-ng/zlib-ng
+Licenses        : Zlib
+Groups          : None
+Provides        : libz-ng.so=2-64
+Depends On      : glibc
+Optional Deps   : None
+Required By     : git
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 283.07 KiB
+Packager        : Christian Hesse <eworm@archlinux.org>
+Build Date      : Wed Feb  4 07:42:46 2026
+Install Date    : Wed Dec  9 10:43:57 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
+Name            : zstd
+Version         : 1.6.0-1
+Description     : Zstandard - Fast real-time compression algorithm
+Architecture    : x86_64
+URL             : https://facebook.github.io/zstd/
+Licenses        : BSD-3-Clause  GPL-2.0-only
+Groups          : None
+Provides        : libzstd.so=1-64
+Depends On      : glibc  libgcc  libstdc++  zlib  xz  lz4
+Optional Deps   : None
+Required By     : binutils  curl  file  gnutls  kmod  libarchive  libelf  openssl  openssl-3  python  systemd-libs
+Optional For    : None
+Conflicts With  : None
+Replaces        : None
+Installed Size  : 1426.44 KiB
+Packager        : Levente Polyak <anthraxx@archlinux.org>
+Build Date      : Tue Nov 24 23:56:35 2026
+Install Date    : Sun Dec  6 00:00:00 2026
+Install Reason  : Installed as a dependency for another package
+Install Script  : No
+Validated By    : Signature
+
