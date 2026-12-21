@@ -1,7 +1,8 @@
 import { describe, expect, test } from "bun:test";
 
 import { canonicalStringify } from "../lib/json.ts";
-import { merge } from "../lib/merge.ts";
+import { merge, resolveDotfilesRoot } from "../lib/merge.ts";
+import { repoFile } from "../lib/paths.ts";
 import {
   AUR_BUILD_DIR,
   EXECUTION_ORDER,
@@ -371,6 +372,49 @@ describe("src の解決", () => {
     expect(at(state.files, `${HOME}/.bashrc`).src).toBe(
       "/home/kakuraccho/dotfiles/files/shell/bashrc",
     );
+  });
+
+  test("dotfiles を指定すると files / dirs / repoFile() の基準が変わる", () => {
+    const h: Host = {
+      ...host(
+        defineModule({
+          name: "m",
+          files: { "/etc/a.conf": "etc/a.conf" },
+          dirs: { "~/.config/x": "config/x" },
+          symlinks: {
+            "~/.config/hypr": repoFile("config/hypr"),
+            "~/.zshrc": { ...repoFile("config/zsh/.zshrc"), group: "wheel" },
+          },
+        }),
+      ),
+      dotfiles: "~/dotfiles",
+    };
+    const { state, placements } = merge(h, ctx);
+    expect(at(state.files, "/etc/a.conf").src).toBe(`${HOME}/dotfiles/etc/a.conf`);
+    expect(at(state.dirs, `${HOME}/.config/x`).src).toBe(`${HOME}/dotfiles/config/x`);
+    expect(at(state.symlinks, `${HOME}/.config/hypr`)).toEqual({
+      target: `${HOME}/dotfiles/config/hypr`,
+      owner: USER,
+    });
+    expect(at(state.symlinks, `${HOME}/.zshrc`)).toEqual({
+      target: `${HOME}/dotfiles/config/zsh/.zshrc`,
+      owner: USER,
+      group: "wheel",
+    });
+    // V-5 で存在と包含を見るため、repoFile() の symlink には rawSrc / absSrc が付く。
+    const p = placements.find((x) => x.target === `${HOME}/.config/hypr`);
+    expect(p?.rawSrc).toBe("config/hypr");
+    expect(p?.absSrc).toBe(`${HOME}/dotfiles/config/hypr`);
+  });
+
+  test("resolveDotfilesRoot: 既定・~・絶対・相対", () => {
+    const base = host();
+    expect(resolveDotfilesRoot(base, REPO)).toBe(`${REPO}/files`);
+    expect(resolveDotfilesRoot({ ...base, dotfiles: "~/dotfiles/" }, REPO)).toBe(
+      `${HOME}/dotfiles`,
+    );
+    expect(resolveDotfilesRoot({ ...base, dotfiles: "/opt/dots" }, REPO)).toBe("/opt/dots");
+    expect(resolveDotfilesRoot({ ...base, dotfiles: "../dots" }, REPO)).toBe("/srv/dots");
   });
 
   test("symlinks の target は repoRoot と結合されない", () => {

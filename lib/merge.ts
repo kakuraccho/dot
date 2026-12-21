@@ -2,7 +2,8 @@
  * モジュールの合成（FR-3 / FR-5）。
  *
  * 純粋関数（NF-7）: ファイルシステムも環境変数も `process.cwd()` も見ない。
- * リポジトリルートは必ず `ctx.repoRoot` から取る（NF-8）。
+ * リポジトリルートは必ず `ctx.repoRoot` から取る（NF-8）。dotfiles ディレクトリは
+ * `host.dotfiles` を `resolveDotfilesRoot` で絶対パスにして使う。
  *
  * 決定性（NF-4）: 配列は重複を除いて昇順ソートし、未指定のオプションは
  * キー自体を省く。`host.modules` の並び順が変わっても、宣言の集合が同じなら
@@ -17,6 +18,7 @@ import { posix as path } from "node:path";
 import { canonicalStringify } from "./json.ts";
 import {
   AUR_BUILD_DIR,
+  DEFAULT_DOTFILES,
   EXECUTION_ORDER,
   STATE_VERSION,
   type DirSpec,
@@ -103,9 +105,22 @@ function ownerFor(
   return isUnderHome(target, host.home) ? host.user : undefined;
 }
 
-/** `files/` からの相対パスをリポジトリルート基準の絶対パスにする（FR-5）。 */
-function resolveSrc(repoRoot: string, rawSrc: string): string {
-  return path.join(repoRoot, "files", rawSrc);
+/**
+ * dotfiles ディレクトリの絶対パス。
+ *
+ * `host.dotfiles`（未指定なら DEFAULT_DOTFILES）の `~` を `host.home` に展開し、
+ * 相対パスなら `repoRoot` を基準にする。実行環境（cwd や $HOME）は見ない（NF-8）。
+ */
+export function resolveDotfilesRoot(host: Host, repoRoot: string): string {
+  const raw = host.dotfiles ?? DEFAULT_DOTFILES;
+  const expanded = raw === "~" || raw.startsWith("~/") ? expandPath(raw, host.home) : raw;
+  const abs = expanded.startsWith("/") ? expanded : path.join(repoRoot, expanded);
+  return stripTrailingSlash(path.normalize(abs));
+}
+
+/** dotfiles からの相対パスを絶対パスにする（FR-5）。 */
+function resolveSrc(dotfilesRoot: string, rawSrc: string): string {
+  return path.join(dotfilesRoot, rawSrc);
 }
 
 /** 文字列指定にはオプションが無いので空の FileOpts を返す。 */
@@ -144,7 +159,7 @@ function resolveFile(
   }
 
   if (rawSrc !== undefined) {
-    absSrc = resolveSrc(ctx.repoRoot, rawSrc);
+    absSrc = resolveSrc(resolveDotfilesRoot(host, ctx.repoRoot), rawSrc);
     entry.src = absSrc;
   }
 
@@ -166,7 +181,7 @@ function resolveDir(
   ctx: MergeContext,
 ): Resolved<StateDir> {
   const rawSrc = typeof spec === "string" ? spec : spec.src;
-  const absSrc = resolveSrc(ctx.repoRoot, rawSrc);
+  const absSrc = resolveSrc(resolveDotfilesRoot(host, ctx.repoRoot), rawSrc);
   const entry: StateDir = { src: absSrc };
 
   const opts = optsOf(spec);
@@ -183,11 +198,22 @@ function resolveSymlink(
   spec: SymlinkSpec,
   target: string,
   host: Host,
+  ctx: MergeContext,
 ): Resolved<StateSymlink> {
-  // 値はシステム上の絶対パス（リンク先）なので repoRoot と結合してはいけない。
-  // `~` の展開だけ行う。
-  const rawTarget = typeof spec === "string" ? spec : spec.target;
-  const entry: StateSymlink = { target: expandPath(rawTarget, host.home) };
+  let entry: StateSymlink;
+  let absSrc: string | undefined;
+  let rawSrc: string | undefined;
+  if (typeof spec !== "string" && "dotfiles" in spec) {
+    // dotfiles 内を指すリンク（repoFile()）。src と同じく存在と包含を V-5 で見る。
+    rawSrc = spec.dotfiles;
+    absSrc = resolveSrc(resolveDotfilesRoot(host, ctx.repoRoot), rawSrc);
+    entry = { target: absSrc };
+  } else {
+    // 値はシステム上の絶対パス（リンク先）なので dotfiles と結合してはいけない。
+    // `~` の展開だけ行う。
+    const rawTarget = typeof spec === "string" ? spec : spec.target;
+    entry = { target: expandPath(rawTarget, host.home) };
+  }
 
   const explicitOwner = typeof spec === "string" ? undefined : spec.owner;
   const group = typeof spec === "string" ? undefined : spec.group;
@@ -197,7 +223,7 @@ function resolveSymlink(
   if (owner !== undefined) entry.owner = owner;
   if (group !== undefined) entry.group = group;
 
-  return { entry, absSrc: undefined, rawSrc: undefined };
+  return { entry, absSrc, rawSrc };
 }
 
 // ---------------------------------------------------------------------------
@@ -342,7 +368,7 @@ export function merge(host: Host, ctx: MergeContext): MergeResult {
 
     for (const [rawTarget, spec] of Object.entries(mod.symlinks ?? {})) {
       const target = expandPath(rawTarget, host.home);
-      const resolved = resolveSymlink(spec, target, host);
+      const resolved = resolveSymlink(spec, target, host, ctx);
       symlinks.set(target, resolved.entry);
       note("symlinks", target, mod.name);
       addPlacement("symlink", target, mod.name, resolved);

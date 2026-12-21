@@ -5,7 +5,7 @@ import { defineModule } from "../../lib/types.ts";
  * と Tailscale。
  *
  * Wi-Fi の接続設定（/etc/NetworkManager/system-connections）はパスワードを含むので
- * 管理しない（運用ルール: files/ にシークレットを置かない）。
+ * 管理しない（運用ルール: dotfiles にシークレットを置かない）。
  */
 export default defineModule({
   name: "system/network",

@@ -645,9 +645,26 @@ describe("V-5 src の存在", () => {
     expect(got).toEqual([]);
   });
 
-  test("symlink には適用しない", () => {
+  test("repoFile() の symlink は存在を確認する", () => {
+    const got = validate(
+      makeResult(makeState(), [
+        placement({
+          kind: "symlink",
+          target: `${HOME}/.config/hypr`,
+          module: "m/link",
+          absSrc: "/repo/files/config/hypr",
+          rawSrc: "config/hypr",
+        }),
+      ]),
+      makeHost(),
+      depsNoneExist,
+    );
+    expect(got.map((v) => [v.id, v.field])).toEqual([["V-5", "symlinks"]]);
+  });
+
+  test("絶対パスで書いた symlink には適用しない", () => {
     // リンク先は実行時にしか存在しないことがある。srcExists が常に false でも
-    // symlink は V-5 にならない。
+    // symlink は V-5 にならない。merge は絶対パスのリンク先に rawSrc を付けない。
     const got = validate(
       makeResult(makeState(), [
         placement({
@@ -655,7 +672,6 @@ describe("V-5 src の存在", () => {
           target: `${HOME}/.config/link`,
           module: "m/link",
           absSrc: "/run/user/1000/thing",
-          rawSrc: "/run/user/1000/thing",
         }),
       ]),
       makeHost(),

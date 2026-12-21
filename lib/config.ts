@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 import type { Host, MergeResult, State, Violation } from "./types.ts";
 import { canonicalStringify } from "./json.ts";
-import { merge } from "./merge.ts";
+import { merge, resolveDotfilesRoot } from "./merge.ts";
 import { validate } from "./validate.ts";
 import { dim, red } from "./output.ts";
 
@@ -45,6 +45,15 @@ export async function loadHost(repoRoot: string = REPO_ROOT): Promise<Host> {
   if (typeof h.user !== "string" || typeof h.home !== "string" || !Array.isArray(h.modules)) {
     throw new ConfigError(
       "config.ts の default export に user / home / modules が揃っていません。",
+    );
+  }
+  if (h.dotfiles !== undefined && (typeof h.dotfiles !== "string" || h.dotfiles === "")) {
+    throw new ConfigError("config.ts の dotfiles は空でない文字列で指定してください。");
+  }
+  const dotfilesRoot = resolveDotfilesRoot(h as Host, repoRoot);
+  if (!existsSync(dotfilesRoot)) {
+    throw new ConfigError(
+      `dotfiles ディレクトリが見つかりません: ${dotfilesRoot}（config.ts の dotfiles: ${JSON.stringify(h.dotfiles ?? "files")}）`,
     );
   }
   return h as Host;

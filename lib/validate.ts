@@ -115,7 +115,7 @@ function isAbsolute(p: string): boolean {
 }
 
 /**
- * src が `files/` の外へ出るか（V-5）。
+ * src が dotfiles ディレクトリ（既定 `files/`）の外へ出るか（V-5）。
  *
  * **判定はパスの正規化後に行う。** `".."` を含む文字列を弾くだけでは
  * `a/../../x`（正規化すると `../x`）のような形を取り逃がし、
@@ -389,21 +389,22 @@ export function validate(
         message:
           `V-4: ディレクトリ '${pair.dir}' を dir として管理しています（${joinModules(outerModules)}）が、` +
           `その内側の '${pair.inner}' を ${kinds.join(", ")} として宣言しています（${joinModules(innerModules)}）。` +
-          `dir の中身は files/ 側のツリーで管理されるので、個別の宣言を外すか dir の管理をやめてください。`,
+          `dir の中身は dotfiles 側のツリーで管理されるので、個別の宣言を外すか dir の管理をやめてください。`,
       });
     }
   }
 
-  // -- V-5: src が files/ 配下に無い -----------------------------------------
-  // 「存在するか」と「files/ の内側にあるか」の両方を見る。`files/` の外に
+  // -- V-5: src が dotfiles 配下に無い ---------------------------------------
+  // 「存在するか」と「dotfiles の内側にあるか」の両方を見る。dotfiles の外に
   // 出る src は、実在していても違反（リポジトリ外のファイルを設定として
   // 配布できてしまう）。存在確認より先に包含を見るので、リポジトリ外のパスを
   // deps.srcExists に問い合わせることもない。
-  // symlink には適用しない（リンク先は実行時にしか存在しないことがある）。
+  // symlink は dotfiles を指すもの（repoFile()。merge が rawSrc を付ける）だけが対象。
+  // 絶対パスで書いたリンク先は実行時にしか存在しないことがあるので見ない。
   {
     const seen = new Set<string>();
     for (const p of placements) {
-      if (p.kind === "symlink") continue;
+      if (p.kind === "symlink" && p.rawSrc === undefined) continue;
       if (p.absSrc === undefined) continue;
       const key = `${p.absSrc}${KEY_SEP}${p.target}${KEY_SEP}${p.module}`;
       if (seen.has(key)) continue;
@@ -418,8 +419,8 @@ export function validate(
           field: fieldOfKind(p.kind),
           value: p.absSrc,
           message:
-            `V-5: 配置先 '${p.target}' の src '${shown}' が files/ の外を指しています（${joinModules([p.module])}、正規化後 '${p.absSrc}'）。` +
-            `src は files/ 配下の相対パスで書いてください（リポジトリ外のファイルは配布できません）。`,
+            `V-5: 配置先 '${p.target}' の src '${shown}' が dotfiles/ の外を指しています（${joinModules([p.module])}、正規化後 '${p.absSrc}'）。` +
+            `src は dotfiles/ 配下の相対パスで書いてください（dotfiles 外のファイルは配布できません）。`,
         });
         continue;
       }
@@ -431,7 +432,7 @@ export function validate(
         field: fieldOfKind(p.kind),
         value: p.absSrc,
         message:
-          `V-5: 配置先 '${p.target}' の src '${shown}' が files/ 配下に見つかりません（${joinModules([p.module])}、絶対パス '${p.absSrc}'）。` +
+          `V-5: 配置先 '${p.target}' の src '${shown}' が dotfiles/ 配下に見つかりません（${joinModules([p.module])}、絶対パス '${p.absSrc}'）。` +
           `パスの綴りを直すか、ファイルを追加してください。`,
       });
     }
@@ -604,7 +605,7 @@ export function validate(
         value: entry.target,
         message:
           `V-10: symlinks の '${link}' のリンク先 '${entry.target}' が絶対パスではありません（${joinModules(modules)}）。` +
-          `リンク先はシステム上の絶対パスで書いてください（files/ 配下の相対パスではありません）。`,
+          `リンク先はシステム上の絶対パスで書いてください（dotfiles 内を指すなら repoFile() を使ってください）。`,
       });
     }
   }

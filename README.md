@@ -60,11 +60,13 @@ config.ts + modules/**/*.ts
    sudo pacman -S bun git
    ```
    素の Arch には bun が無いので、ここだけは宣言より先に手で打つ必要がある。
-3. **リポジトリを置く。**
+3. **リポジトリと dotfiles を置く。**
    ```sh
-   git clone <url> ~/dotfiles && cd ~/dotfiles && bun install
+   git clone <url> ~/dev/private/cli/dot && cd ~/dev/private/cli/dot && bun install
+   git clone <dotfiles の url> ~/dotfiles
    ```
-   置き場所はどこでもよい（リポジトリの場所を焼き込んでいない）。
+   dot の置き場所はどこでもよい（リポジトリの場所を焼き込んでいない）。
+   dotfiles の場所は `config.ts` の `dotfiles` で指定する（下の「dotfiles の場所」）。
 4. **現状を吸い出す。**
    ```sh
    ./bin/dot import
@@ -98,13 +100,29 @@ config.ts + modules/**/*.ts
 ### パッケージを足す / 消す
 `modules/**/*.ts` の `pacman` / `aur` を編集してから `apply`。
 
+### dotfiles の場所
+設定ファイルの実体は dot とは別のディレクトリ（dotfiles）に置く。場所は `config.ts` で指定する。
+
+```ts
+export default defineHost({
+  user: "kakuraccho",
+  home: "/home/kakuraccho",
+  dotfiles: "~/dotfiles", // `~` は home に展開。相対パスは dot のリポジトリ基準。省略すると ./files
+  modules: [...],
+});
+```
+
+`files` / `dirs` の src と `repoFile()` は、すべてこのディレクトリからの相対パスになる。
+場所を変えたら `dot plan` でリンク先の変更だけになっていることを確かめてから `apply` する。
+存在しないディレクトリを指定すると build の時点でエラーになる。
+
 ### 設定ファイルを変える
 置き方が 2 通りあり、モジュールごとに決めている。
 
 | 置き方 | 使う場所 | 編集のしかた |
 |---|---|---|
-| **リンク**（`symlinks` + `repoFile()`） | よく編集する `~/.config` 配下（hypr、waybar、nvim、zsh など） | `files/` 側でも `~/.config/...` 側でも同じファイル。**編集すれば即反映**、apply 不要 |
-| **コピー**（`files` / `dirs`） | root が読む `/etc` 配下 | `files/` 側を編集してから `apply`。配置先を直接編集しても次の apply で上書きされる |
+| **リンク**（`symlinks` + `repoFile()`） | よく編集する `~/.config` 配下（hypr、waybar、nvim、zsh など） | dotfiles 側でも `~/.config/...` 側でも同じファイル。**編集すれば即反映**、apply 不要 |
+| **コピー**（`files` / `dirs`） | root が読む `/etc` 配下 | dotfiles 側を編集してから `apply`。配置先を直接編集しても次の apply で上書きされる |
 
 リンクにしているのは、`dot apply` が毎回 `pacman -Syu` を伴うため。設定を少し変えるたびに
 システム全体を更新したくない。
@@ -115,9 +133,9 @@ config.ts + modules/**/*.ts
 
 1. **`pacman -S` で直接入れない。** 次の apply で削除候補になる。
    一時的に試すだけなら `ignore` に入れるか、入れたあと `plan` で確認して判断する。
-2. **`files/` にパスワード・トークン・秘密鍵を置かない。** このリポジトリは
+2. **dotfiles にパスワード・トークン・秘密鍵を置かない。** このリポジトリは
    シークレット管理の仕組みを持たない。
-3. **コピーで置いている `/etc/...` を直接編集しない。** `files/` 側を編集する（リンクで置いている `~/.config` 配下は直接編集してよい）。
+3. **コピーで置いている `/etc/...` を直接編集しない。** dotfiles 側を編集する（リンクで置いている `~/.config` 配下は直接編集してよい）。
 4. **`dot apply` は `pacman -Syu` を伴う。** 設定ファイルだけ直したいときでも
    システム全体が更新される。更新したくないタイミングでは apply しない。
 5. **パッケージグループを使わない。** グループで入れると構成パッケージが全部
@@ -128,7 +146,7 @@ config.ts + modules/**/*.ts
    追跡している。配置先を宣言どおりに揃えたいときは手で消す。
 8. **AUR のビルドに失敗したパッケージ**は paru などで自分でビルドし、`ignore.aur` に入れる。
 9. **`symlinks` の値はシステム上の絶対パス（リンク先）。** `files` / `dirs` の値が
-   `files/` 配下の相対パスなのと意味が違う。
+   dotfiles 配下の相対パスなのと意味が違う。dotfiles 内を指すときは `repoFile()` を使う。
 10. **`pacman` と `aur` の振り分けは「パッケージ名が公式リポジトリにあるか」で決まる。**
     どこから入れたかは関係ない。AUR 版を本家と同じ名前でビルドして入れると native と
     判定されるので、`aur` ではなく **`pacman` に書かないと毎回削除候補になる**。
@@ -166,7 +184,7 @@ export default defineModule({
   units: ["docker.socket"],
   userUnits: [],
 
-  // 配置先 → files/ からの相対パス
+  // 配置先 → dotfiles からの相対パス
   files: {
     "/etc/docker/daemon.json": "etc/docker/daemon.json",
     // オプション付き
@@ -175,7 +193,7 @@ export default defineModule({
     "~/.config/foo/baz.conf": { content: "key = value\n" },
   },
 
-  // 配置先 → files/ 配下のディレクトリ（中身をまるごとコピー）
+  // 配置先 → dotfiles 配下のディレクトリ（中身をまるごとコピー）
   dirs: {
     "~/.config/hypr": "desktop/hypr",
   },
@@ -183,8 +201,8 @@ export default defineModule({
   // リンクを置く場所 → リンク先（システム上の絶対パス）
   symlinks: {
     "/etc/resolv.conf": "/run/systemd/resolve/resolv.conf",
-    // リポジトリの files/ を指すときは repoFile()（lib/paths.ts）。build のたびに
-    // リポジトリの実際の場所から絶対パスを作る
+    // dotfiles 内を指すときは repoFile()（lib/paths.ts）。build のたびに
+    // config.ts の dotfiles を基準に絶対パスを作る
     "~/.config/hypr": repoFile("config/hypr"),
   },
 });

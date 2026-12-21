@@ -23,6 +23,12 @@ export default defineHost({
   home: "/home/kakuraccho",
 
   /**
+   * dotfiles の置き場所。files / dirs の src と repoFile() はここからの相対パス。
+   * `~` は home に展開する。相対パスならこのリポジトリが基準。省略すると ./files。
+   */
+  dotfiles: "~/dotfiles",
+
+  /**
    * V-7 の必須パッケージ。ロールバック（snapper / snap-pac）は使わないと決めたので
    * 既定のリストから外している（2026-12-17）。system/base と system/boot が宣言する。
    */

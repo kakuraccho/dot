@@ -21,23 +21,27 @@ export type FileOpts = {
   bin?: boolean;
 };
 
-/** 配置するファイル。文字列は `files/` からの相対パス。 */
+/** 配置するファイル。文字列は dotfiles ディレクトリ（`Host.dotfiles`）からの相対パス。 */
 export type FileSpec =
   | string
   | ({ src: string } & FileOpts)
   | ({ content: string } & FileOpts);
 
-/** 配置するディレクトリ。文字列は `files/` からの相対パス。mode はツリー内の全ファイルに一律適用。 */
+/** 配置するディレクトリ。文字列は dotfiles ディレクトリからの相対パス。mode はツリー内の全ファイルに一律適用。 */
 export type DirSpec = string | ({ src: string } & FileOpts);
 
 /**
  * シンボリックリンク。
- * 値は **システム上の絶対パス（リンク先）** であり、`files/` 配下の相対パスではない。
- * リンク先の存在は検証しない（`/run/...` を指すのが正当な用途）。
+ * 文字列と `target` は **システム上の絶対パス（リンク先）** であり、dotfiles 配下の相対パスではない。
+ * その存在は検証しない（`/run/...` を指すのが正当な用途）。
+ *
+ * dotfiles 内のファイルを指すときは `{ dotfiles: "config/hypr" }`（= `repoFile()` の戻り値）。
+ * こちらは dotfiles ディレクトリ（`Host.dotfiles`）からの相対パスで、存在も検証する（V-5）。
  */
 export type SymlinkSpec =
   | string
-  | { target: string; owner?: string; group?: string };
+  | { target: string; owner?: string; group?: string }
+  | { dotfiles: string; owner?: string; group?: string };
 
 export type Module = {
   /** 必須。一意。plan の表示と衝突エラーに使う。 */
@@ -52,7 +56,7 @@ export type Module = {
   userUnits?: string[];
   /** 配置先 → 中身。 */
   files?: Record<string, FileSpec>;
-  /** 配置先 → `files/` 配下のディレクトリ。 */
+  /** 配置先 → dotfiles 配下のディレクトリ。 */
   dirs?: Record<string, DirSpec>;
   /** リンクを置く場所 → リンク先。 */
   symlinks?: Record<string, SymlinkSpec>;
@@ -61,6 +65,12 @@ export type Module = {
 export type Host = {
   user: string;
   home: string;
+  /**
+   * dotfiles ディレクトリ。files / dirs の src と `repoFile()` の基準になる。
+   * `~` は home に展開し、相対パスは dot のリポジトリルートを基準にする。
+   * 未指定なら DEFAULT_DOTFILES（リポジトリ内の `files/`）。
+   */
+  dotfiles?: string;
   modules: Module[];
   /** V-7 の必須パッケージ。未指定なら DEFAULT_REQUIRED_PACMAN を使う。 */
   requiredPacman?: string[];
@@ -107,10 +117,13 @@ export const DEFAULT_REQUIRED_PACMAN = [
 
 export const DEFAULT_REQUIRED_AUR = ["decman"];
 
+/** `Host.dotfiles` の既定値。dot のリポジトリルートからの相対パス。 */
+export const DEFAULT_DOTFILES = "files";
+
 /**
  * state.json のファイルエントリ。
  * src と content はどちらか一方だけが入る（decman の File が排他なので）。
- * src は**リポジトリルートからの絶対パス**。
+ * src は**絶対パス**（dotfiles ディレクトリ配下）。
  * 未指定のオプションはキー自体を省く（NF-4 決定性のため）。
  */
 export type StateFile = {
@@ -212,7 +225,7 @@ export type Violation = {
  * validate に注入する副作用。純粋関数に保つため（NF-7）。
  */
 export type ValidateDeps = {
-  /** `files/` 配下の src（絶対パス）が存在するか。V-5 で使う。 */
+  /** dotfiles 配下の src（絶対パス）が存在するか。V-5 で使う。 */
   srcExists(absPath: string): boolean;
 };
 

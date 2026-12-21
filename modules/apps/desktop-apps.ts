@@ -1,7 +1,7 @@
 import { defineModule } from "../../lib/types.ts";
 import { repoFile } from "../../lib/paths.ts";
 
-/** 日常で使う GUI アプリ。Super+数字の割り当ては files/config/hypr/hyprland.lua。 */
+/** 日常で使う GUI アプリ。Super+数字の割り当ては dotfiles の config/hypr/hyprland.lua。 */
 export default defineModule({
   name: "apps/desktop-apps",
   description: "ターミナル、ブラウザ、メール、ノート、音楽、チャット",

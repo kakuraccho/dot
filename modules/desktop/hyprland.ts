@@ -4,7 +4,7 @@ import { repoFile } from "../../lib/paths.ts";
 /**
  * Hyprland のデスクトップ一式: コンポジタ、GPU ドライバ、バー、ランチャー、通知、壁紙。
  *
- * Hyprland は 0.55 以降の Lua 形式（files/config/hypr/hyprland.lua）。
+ * Hyprland は 0.55 以降の Lua 形式（dotfiles の config/hypr/hyprland.lua）。
  * 起動は TTY から `start-hyprland`。
  */
 export default defineModule({
