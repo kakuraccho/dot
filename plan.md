@@ -496,6 +496,7 @@ decman の `docs/` と、インストール版のソースを読み、以下を 
 | 項目 | 変更 | 理由 |
 |---|---|---|
 | ロールバック | **snapper / snap-pac / limine-snapper-sync を使わない。** `config.ts` の `requiredPacman` で既定リストから外した。`dot apply` は snapper が無ければスナップショットを飛ばして警告するだけ（既存の挙動）なので lib は変えていない | 移行時に「必要性を感じない」と判断。`@snapshots` サブボリュームも作っていない |
+| 宣言の置き場所（2026-12-22） | `config.ts` と `modules/` を `~/dotfiles/dot` へ移し、このリポジトリはツールだけにする（§10 案 A を置き換え）。`"dot"` という名前の import を、起動時に張る `node_modules/dot` のリンクで解決する | パッケージの宣言と設定ファイルを 1 リポジトリで変更できる |
 | 設定ファイルの置き方 | よく編集する `~/.config` 配下は **`symlinks` でリポジトリへリンク**する。`lib/paths.ts` の `repoFile()` が build のたびに実際の場所から絶対パスを作る（NF-8 を保つ）。コピー（`files` / `dirs`）は `/etc` 配下にだけ使う | `dot apply` は毎回 `pacman -Syu` を伴うので、設定を少し変えるたびに apply するのは重すぎる |
 | リポジトリ | 旧 `kakuraccho/dotfiles` の中身（`config/`・`fonts/`・パッケージ一覧・keyd）をこのリポジトリの `files/` と `modules/` に統合した | ツールと設定を 1 リポジトリにする（§10 案 A） |
 | モジュール | サンプルだったモジュール（iwd・systemd-resolved・wofi・foot など）を、実機に入っているものに合わせて書き直した | 実機の構成と食い違っていた |

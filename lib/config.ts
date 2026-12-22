@@ -5,7 +5,17 @@
  * merge / validate / plan は純粋関数に保つ（NF-7）。
  */
 import { dirname, join, resolve } from "node:path";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import {
+  existsSync,
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  symlinkSync,
+  unlinkSync,
+  writeFileSync,
+} from "node:fs";
 
 import type { Host, MergeResult, State, Violation } from "./types.ts";
 import { canonicalStringify } from "./json.ts";
@@ -15,6 +25,14 @@ import { dim, red } from "./output.ts";
 
 /** リポジトリルート。`import.meta.dir` が lib/ を指すのでその親。絶対パスを焼き込まない（NF-8）。 */
 export const REPO_ROOT: string = resolve(dirname(import.meta.dir));
+
+/**
+ * config.ts と modules/ の置き場所。宣言は dotfiles 側に置き、dot はツールだけを持つ。
+ * 既定は `~/dotfiles/dot`。環境変数 `DOT_CONFIG_DIR` で変えられる。
+ */
+export const CONFIG_DIR: string = resolve(
+  process.env.DOT_CONFIG_DIR || join(homedir(), "dotfiles", "dot"),
+);
 
 export const STATE_PATH: string = join(REPO_ROOT, "state.json");
 export const STATE_DIR: string = join(REPO_ROOT, ".state");
@@ -28,12 +46,33 @@ export class ValidationError extends Error {
   }
 }
 
-/** config.ts を読んで Host を返す。 */
-export async function loadHost(repoRoot: string = REPO_ROOT): Promise<Host> {
-  const configPath = join(repoRoot, "config.ts");
-  if (!existsSync(configPath)) {
-    throw new ConfigError(`config.ts が見つかりません: ${configPath}`);
+/**
+ * 設定側から `import ... from "dot"` できるように、`<configDir>/node_modules/dot` を
+ * このリポジトリへのリンクにする。dot を移動したときは張り直す。
+ */
+export function linkSelf(configDir: string = CONFIG_DIR, repoRoot: string = REPO_ROOT): void {
+  const link = join(configDir, "node_modules", "dot");
+  const stat = lstatSync(link, { throwIfNoEntry: false });
+  if (stat) {
+    if (!stat.isSymbolicLink()) {
+      throw new ConfigError(`${link} がリンクではありません。退避してからやり直してください。`);
+    }
+    if (readlinkSync(link) === repoRoot) return;
+    unlinkSync(link);
   }
+  mkdirSync(dirname(link), { recursive: true });
+  symlinkSync(repoRoot, link, "dir");
+}
+
+/** config.ts を読んで Host を返す。 */
+export async function loadHost(configDir: string = CONFIG_DIR): Promise<Host> {
+  const configPath = join(configDir, "config.ts");
+  if (!existsSync(configPath)) {
+    throw new ConfigError(
+      `config.ts が見つかりません: ${configPath}（場所は環境変数 DOT_CONFIG_DIR で変えられます）`,
+    );
+  }
+  linkSelf(configDir);
 
   const mod = (await import(configPath)) as { default?: unknown };
   const host = mod.default;
@@ -50,7 +89,7 @@ export async function loadHost(repoRoot: string = REPO_ROOT): Promise<Host> {
   if (h.dotfiles !== undefined && (typeof h.dotfiles !== "string" || h.dotfiles === "")) {
     throw new ConfigError("config.ts の dotfiles は空でない文字列で指定してください。");
   }
-  const dotfilesRoot = resolveDotfilesRoot(h as Host, repoRoot);
+  const dotfilesRoot = resolveDotfilesRoot(h as Host, configDir);
   if (!existsSync(dotfilesRoot)) {
     throw new ConfigError(
       `dotfiles ディレクトリが見つかりません: ${dotfilesRoot}（config.ts の dotfiles: ${JSON.stringify(h.dotfiles ?? "files")}）`,
@@ -61,10 +100,10 @@ export async function loadHost(repoRoot: string = REPO_ROOT): Promise<Host> {
 
 /** merge して validate する。違反があれば ValidationError を投げる。 */
 export async function buildState(
-  repoRoot: string = REPO_ROOT,
+  configDir: string = CONFIG_DIR,
 ): Promise<{ host: Host; result: MergeResult }> {
-  const host = await loadHost(repoRoot);
-  const result = merge(host, { repoRoot });
+  const host = await loadHost(configDir);
+  const result = merge(host, { repoRoot: configDir });
   const violations = validate(result, host, {
     srcExists: (absPath: string) => existsSync(absPath),
   });

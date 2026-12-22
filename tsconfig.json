@@ -18,5 +18,5 @@
     "skipLibCheck": true,
     "types": ["bun"]
   },
-  "include": ["lib", "src", "tests", "config.ts", "modules"]
+  "include": ["index.ts", "lib", "src", "tests"]
 }

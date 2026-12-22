@@ -7,8 +7,10 @@
 import {
   APPLIED_PATH,
   buildState,
+  CONFIG_DIR,
   ConfigError,
   formatViolations,
+  linkSelf,
   readAppliedState,
   REPO_ROOT,
   SOURCE_PY_PATH,
@@ -48,17 +50,22 @@ async function cmdBuild(): Promise<void> {
 }
 
 async function cmdCheck(): Promise<void> {
-  const tsc = Bun.spawn(["bunx", "tsc", "--noEmit"], {
-    cwd: REPO_ROOT,
-    stdout: "inherit",
-    stderr: "inherit",
-  });
-  const tscCode = await tsc.exited;
+  linkSelf();
+  // dot 本体と、設定側（config.ts / modules）の両方を見る。
+  let tscOk = true;
+  for (const project of [REPO_ROOT, CONFIG_DIR]) {
+    const tsc = Bun.spawn(["bunx", "tsc", "--noEmit", "-p", project], {
+      cwd: REPO_ROOT,
+      stdout: "inherit",
+      stderr: "inherit",
+    });
+    if ((await tsc.exited) !== 0) tscOk = false;
+  }
 
   // tsc が落ちても検証は走らせる。両方の結果をまとめて見せたいので。
   const { result } = await buildState();
 
-  if (tscCode !== 0) {
+  if (!tscOk) {
     die("tsc で型エラーがあります。");
   }
 
@@ -178,7 +185,7 @@ async function cmdApply(argv: string[]): Promise<void> {
 }
 
 async function cmdImport(): Promise<void> {
-  const { path, summary } = await runImport(REPO_ROOT);
+  const { path, summary } = await runImport(CONFIG_DIR);
 
   console.log(`${green("✓")} ${path} を生成しました。`);
   console.log(summary);

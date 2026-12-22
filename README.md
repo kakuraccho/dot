@@ -4,7 +4,7 @@ TypeScript で書いた宣言を [decman](https://github.com/kiviktnm/decman) �
 Arch Linux のパッケージ・systemd ユニット・dotfiles をファイルベースで宣言的に管理する。
 
 ```
-config.ts + modules/**/*.ts
+~/dotfiles/dot/{config.ts, modules/**/*.ts}   ← 宣言は dotfiles 側に置く
         │  bun（ユーザー権限）
         ▼
    state.json          ← 生成物。データのみ
@@ -45,7 +45,7 @@ config.ts + modules/**/*.ts
 | `./bin/dot build` | `state.json` を生成する |
 | `./bin/dot plan` | build してから差分を表示する。システムは変更しない |
 | `./bin/dot apply` | plan を表示 → `y/N` で確認 → snapper の pre → decman → post → 成功したら記録 |
-| `./bin/dot import` | 現在のシステムから `modules/imported.ts` を生成する。初回移行用 |
+| `./bin/dot import` | 現在のシステムから `~/dotfiles/dot/modules/imported.ts` を生成する。初回移行用 |
 
 ---
 
@@ -66,7 +66,7 @@ config.ts + modules/**/*.ts
    git clone <dotfiles の url> ~/dotfiles
    ```
    dot の置き場所はどこでもよい（リポジトリの場所を焼き込んでいない）。
-   dotfiles の場所は `config.ts` の `dotfiles` で指定する（下の「dotfiles の場所」）。
+   宣言（`config.ts` と `modules/`）は `~/dotfiles/dot` から読む（下の「宣言の場所」）。
 4. **現状を吸い出す。**
    ```sh
    ./bin/dot import
@@ -98,7 +98,15 @@ config.ts + modules/**/*.ts
 ```
 
 ### パッケージを足す / 消す
-`modules/**/*.ts` の `pacman` / `aur` を編集してから `apply`。
+`~/dotfiles/dot/modules/**/*.ts` の `pacman` / `aur` を編集してから `apply`。
+
+### 宣言の場所
+`config.ts` と `modules/` はこのリポジトリではなく `~/dotfiles/dot` に置く。
+別の場所にするときは環境変数 `DOT_CONFIG_DIR` で指定する。
+
+宣言側は `import { defineModule, repoFile } from "dot"` と書く。dot は起動するたびに
+`~/dotfiles/dot/node_modules/dot` をこのリポジトリへのリンクにするので、dot を移動しても
+宣言側を直す必要はない（リンクは gitignore 済み）。
 
 ### dotfiles の場所
 設定ファイルの実体は dot とは別のディレクトリ（dotfiles）に置く。場所は `config.ts` で指定する。
@@ -107,7 +115,7 @@ config.ts + modules/**/*.ts
 export default defineHost({
   user: "kakuraccho",
   home: "/home/kakuraccho",
-  dotfiles: "~/dotfiles", // `~` は home に展開。相対パスは dot のリポジトリ基準。省略すると ./files
+  dotfiles: "~/dotfiles", // `~` は home に展開。相対パスは config.ts のあるディレクトリ基準。省略すると ./files
   modules: [...],
 });
 ```
@@ -172,8 +180,7 @@ store（`/var/lib/decman/store.json`）は部分的に更新されるので、�
 ## モジュールの書き方
 
 ```ts
-import { defineModule } from "../../lib/types.ts";
-import { repoFile } from "../../lib/paths.ts";
+import { defineModule, repoFile } from "dot";
 
 export default defineModule({
   name: "dev/docker",
@@ -227,6 +234,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'   # ローダー側
 ./bin/dot check                                 # 型チェック + 検証
 
 # Arch 以外のマシンでの統合テスト（Docker で systemd 入りの Arch コンテナを立てる）
+# 注意: 宣言を dotfiles へ移してからは未対応（コンテナへ宣言を持ち込む処理が要る）
 tests/container/run-integration.sh
 KEEP=1 tests/container/run-integration.sh       # 調査用にコンテナを残す
 ```

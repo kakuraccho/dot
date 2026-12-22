@@ -9,7 +9,7 @@
  * 別途 docs/system-queries.md で検証中なので、確定したら実測の fixture を足す。
  */
 import { describe, expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -26,6 +26,7 @@ import {
   runImport,
   summarizeImport,
 } from "../lib/import.ts";
+import { linkSelf } from "../lib/config.ts";
 import type { EnabledUnit, ImportInput } from "../lib/import.ts";
 import type { Module } from "../lib/types.ts";
 
@@ -577,9 +578,9 @@ describe("renderImportedModule", () => {
     expect(content).toContain("V-8");
   });
 
-  test("import パスは modules/imported.ts から見た ../lib/types.ts", () => {
+  test('import は "dot" から行う', () => {
     const content = renderImportedModule(SAMPLE);
-    expect(content).toContain('import { defineModule } from "../lib/types.ts";');
+    expect(content).toContain('import { defineModule } from "dot";');
   });
 
   test("defineModule を default export し、括弧が閉じている", () => {
@@ -680,13 +681,13 @@ describe("listEnablementSymlinks", () => {
 
 /**
  * `modules/imported.ts` と同じ位置関係の一時プロジェクトを作る。
- * `lib` は本物の lib へのシンボリックリンクにして、生成した文字列は
- * **1 バイトも書き換えずに**置く（`../lib/types.ts` がそのまま解決される）。
+ * `node_modules/dot` は実際と同じ `linkSelf` で張り、生成した文字列は
+ * **1 バイトも書き換えずに**置く（`"dot"` がそのまま解決される）。
  */
 function writeTempProject(content: string): string {
   const dir = mkdtempSync(join(tmpdir(), "dot-import-"));
   mkdirSync(join(dir, "modules"));
-  symlinkSync(join(REPO_ROOT, "lib"), join(dir, "lib"), "dir");
+  linkSelf(dir, REPO_ROOT);
   writeFileSync(join(dir, "modules", "imported.ts"), content, "utf-8");
   writeFileSync(
     join(dir, "tsconfig.json"),

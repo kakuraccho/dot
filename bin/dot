@@ -21,4 +21,14 @@ if ! command -v bun >/dev/null 2>&1; then
   exit 1
 fi
 
-exec bun run "$repo_root/src/cli.ts" "$@"
+# 設定ディレクトリの中で実行しても node_modules/dot のリンクが見えるようにする。
+# bun は起動時に cwd の中身を覚えるので、cwd が設定ディレクトリだと直後に張った
+# リンクに気づかない。相対パスの DOT_CONFIG_DIR は、移動する前に絶対パスへ直す。
+if [ -n "${DOT_CONFIG_DIR:-}" ]; then
+  DOT_CONFIG_DIR="$(realpath -m -- "$DOT_CONFIG_DIR")"
+  export DOT_CONFIG_DIR
+fi
+cd "$repo_root"
+
+# --no-install: "dot" が解決できないときに、npm の同名パッケージを取りに行かせない。
+exec bun --no-install run "$repo_root/src/cli.ts" "$@"

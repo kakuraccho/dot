@@ -546,7 +546,7 @@ function orphanLines(native: readonly string[], foreign: readonly string[]): str
  * `modules/imported.ts` の中身を返す（FR-8）。
  *
  * 出力は決定的: 配列は全部ソート・重複排除し、入力の順番に依存しない。
- * import パスは `modules/imported.ts` から見た `../lib/types.ts`。
+ * import は `"dot"`（lib/config.ts の linkSelf が張るリンクで解決される）。
  */
 export function renderImportedModule(input: ImportInput): string {
   const s = computeStats(input);
@@ -566,7 +566,7 @@ export function renderImportedModule(input: ImportInput): string {
       presetKnown,
     }),
   );
-  lines.push('import { defineModule } from "../lib/types.ts";');
+  lines.push('import { defineModule } from "dot";');
   lines.push("");
   lines.push("export default defineModule({");
   lines.push(`  name: ${quote(IMPORTED_MODULE_NAME)},`);
@@ -866,7 +866,7 @@ export function summarizeImport(input: ImportInput): string {
  * - `gatherFacts()`（lib/system.ts）と `systemctl list-unit-files` でデータを集める
  * - `list-unit-files` に出ないテンプレートのインスタンスを有効化シンボリックリンクから拾う
  * - orphan は `computeOrphans()`（lib/plan.ts）で計算する
- * - `<repoRoot>/modules/imported.ts` に書き出す
+ * - `<configDir>/modules/imported.ts` に書き出す
  * - **既にファイルがあれば上書きせずエラーにする**（手で振り分けた結果を失わないため）
  *
  * **ユーザー側（`~/.config/systemd/user/*.wants/`）は読まない。** `runImport` は
@@ -876,9 +876,9 @@ export function summarizeImport(input: ImportInput): string {
  * コメントで「ユーザー側は読んでいない」と案内するに留める。
  */
 export async function runImport(
-  repoRoot: string,
+  configDir: string,
 ): Promise<{ path: string; summary: string }> {
-  const path = join(repoRoot, IMPORTED_MODULE_RELPATH);
+  const path = join(configDir, IMPORTED_MODULE_RELPATH);
   if (existsSync(path)) {
     throw new ImportError(alreadyExistsMessage(path));
   }
